@@ -47,7 +47,7 @@ export class AdminActions {
       return envInfo;
     } catch (error) {
       throw new Error(
-        `Failed to get environment information: ${error instanceof Error ? error.message : 'Unknown error'}`
+        `Umgebungsinformationen konnten nicht abgerufen werden: ${error instanceof Error ? error.message : 'Unbekannter Fehler'}`
       );
     }
   }
@@ -71,7 +71,7 @@ export class AdminActions {
       return userInfo;
     } catch (error) {
       throw new Error(
-        `Failed to get user information: ${error instanceof Error ? error.message : 'Unknown error'}`
+        `Benutzerinformationen konnten nicht abgerufen werden: ${error instanceof Error ? error.message : 'Unbekannter Fehler'}`
       );
     }
   }
@@ -168,7 +168,7 @@ export class AdminActions {
       return settings;
     } catch (error) {
       throw new Error(
-        `Failed to get organization settings: ${error instanceof Error ? error.message : 'Unknown error'}`
+        `Organisationseinstellungen konnten nicht abgerufen werden: ${error instanceof Error ? error.message : 'Unbekannter Fehler'}`
       );
     }
   }
@@ -195,7 +195,7 @@ export class AdminActions {
       return clientInfo;
     } catch (error) {
       throw new Error(
-        `Failed to get client information: ${error instanceof Error ? error.message : 'Unknown error'}`
+        `Client-Informationen konnten nicht abgerufen werden: ${error instanceof Error ? error.message : 'Unbekannter Fehler'}`
       );
     }
   }
@@ -215,7 +215,7 @@ export class AdminActions {
     } catch (error) {
       console.error('🔍 [AdminActions] Error searching users:', error);
       throw new Error(
-        `Failed to search users: ${error instanceof Error ? error.message : 'Unknown error'}`
+        `Benutzersuche fehlgeschlagen: ${error instanceof Error ? error.message : 'Unbekannter Fehler'}`
       );
     }
   }
@@ -226,7 +226,7 @@ export class AdminActions {
   static startImpersonation(user: ImpersonationUser): boolean {
     try {
       if (!user.azureactivedirectoryobjectid) {
-        throw new Error('User does not have an Azure AD Object ID');
+        throw new Error('Benutzer hat keine Azure AD-Objekt-ID');
       }
 
       currentImpersonationUser = user;
@@ -244,7 +244,7 @@ export class AdminActions {
     } catch (error) {
       console.error('Error starting impersonation:', error);
       throw new Error(
-        `Failed to start impersonation: ${error instanceof Error ? error.message : 'Unknown error'}`
+        `Identitätswechsel konnte nicht gestartet werden: ${error instanceof Error ? error.message : 'Unbekannter Fehler'}`
       );
     }
   }
@@ -260,7 +260,7 @@ export class AdminActions {
     } catch (error) {
       console.error('Error stopping impersonation:', error);
       throw new Error(
-        `Failed to stop impersonation: ${error instanceof Error ? error.message : 'Unknown error'}`
+        `Identitätswechsel konnte nicht beendet werden: ${error instanceof Error ? error.message : 'Unbekannter Fehler'}`
       );
     }
   }

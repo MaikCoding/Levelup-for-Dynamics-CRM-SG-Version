@@ -59,22 +59,22 @@ const PopupApp: React.FC = () => {
       let actionData: unknown = undefined;
 
       if (actionId === 'navigation:open-record-by-id') {
-        const recordId = prompt('Enter the record ID (GUID):');
+        const recordId = prompt('Datensatz-ID (GUID) eingeben:');
         if (!recordId) return; // User cancelled
         const entityName = prompt(
-          'Enter the entity logical name for the record (e.g., account, contact, opportunity):'
+          'Logischen Entitätsnamen des Datensatzes eingeben (z. B. account, contact, opportunity):'
         );
         if (!entityName) return; // User cancelled
         actionData = { recordId: recordId.trim(), entityName: entityName.trim().toLowerCase() };
       } else if (actionId === 'navigation:new-record') {
         const entityName = prompt(
-          'Enter the entity logical name (e.g., account, contact, opportunity):'
+          'Logischen Entitätsnamen eingeben (z. B. account, contact, opportunity):'
         );
         if (!entityName) return; // User cancelled
         actionData = { entityName: entityName.trim().toLowerCase() };
       } else if (actionId === 'navigation:open-list') {
         const entityName = prompt(
-          'Enter the entity logical name (e.g., account, contact, opportunity):'
+          'Logischen Entitätsnamen eingeben (z. B. account, contact, opportunity):'
         );
         if (!entityName) return; // User cancelled
         actionData = { entityName: entityName.trim().toLowerCase() };
@@ -109,7 +109,7 @@ const PopupApp: React.FC = () => {
               // Show inline toast for the common form-only error so the popup UX is clear
               if (
                 response?.error &&
-                response.error.indexOf('Form actions can only be used') !== -1
+                response.error.indexOf('Formularaktionen können nur') !== -1
               ) {
                 showInlineToast(response.error, 'error');
               }
@@ -189,7 +189,7 @@ const PopupApp: React.FC = () => {
             textOverflow: 'ellipsis',
           }}
         >
-          EXPRESS MODE
+          EXPRESS-MODUS
         </Typography>
       </Box>
 
@@ -230,7 +230,7 @@ const PopupApp: React.FC = () => {
                 opacity: 0.8,
               }}
             >
-              Form Actions
+              Formularaktionen
             </Typography>
             <Box
               sx={{
@@ -252,12 +252,12 @@ const PopupApp: React.FC = () => {
                 const lowered = label.toLowerCase();
                 const getShort = (text: string) => {
                   if (text.indexOf('url') !== -1) return 'URL';
-                  if (text.indexOf('clone') !== -1) return 'Clone';
+                  if (text.indexOf('clone') !== -1) return 'Klonen';
                   if (text.indexOf('id') !== -1) return 'ID';
-                  if (text.indexOf('find') !== -1) return 'Find';
-                  if (text.indexOf('new') !== -1) return 'New';
-                  if (text.indexOf('record') !== -1) return 'Record';
-                  if (text.indexOf('solution') !== -1) return 'Solution';
+                  if (text.indexOf('find') !== -1) return 'Suchen';
+                  if (text.indexOf('new') !== -1) return 'Neu';
+                  if (text.indexOf('record') !== -1) return 'Datensatz';
+                  if (text.indexOf('solution') !== -1) return 'Lösung';
                   return text.split(' ')[0].slice(0, 8);
                 };
                 const getIcon = (text: string) => {
@@ -361,9 +361,9 @@ const PopupApp: React.FC = () => {
                 const short =
                   action.shortLabel ||
                   (lowered.indexOf('open') !== -1
-                    ? 'Open'
+                    ? 'Öffnen'
                     : lowered.indexOf('list') !== -1
-                      ? 'List'
+                      ? 'Liste'
                       : lowered.split(' ')[0].slice(0, 8));
                 const iconEmoji =
                   action.shortIcon ||
@@ -444,7 +444,7 @@ const PopupApp: React.FC = () => {
                 fontWeight: 500,
               }}
             >
-              Sidebar Modes
+              Seitenleisten-Modi
             </Typography>
             <Box sx={{ display: 'flex', justifyContent: 'center', gap: 1.5 }}>
               <Link
@@ -466,7 +466,7 @@ const PopupApp: React.FC = () => {
                   },
                 }}
               >
-                Default
+                Standard
               </Link>
               <Box sx={{ color: 'text.secondary', fontSize: '0.7rem' }}>•</Box>
               <Link
@@ -488,7 +488,7 @@ const PopupApp: React.FC = () => {
                   },
                 }}
               >
-                Simple
+                Einfach
               </Link>
             </Box>
           </Box>

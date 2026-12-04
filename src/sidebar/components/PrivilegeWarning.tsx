@@ -18,11 +18,11 @@ const PrivilegeWarning: React.FC<PrivilegeWarningProps> = ({
   return (
     <Alert severity='warning'>
       <Typography variant='body2'>
-        <strong>Insufficient Privileges</strong>
+        <strong>Unzureichende Berechtigungen</strong>
       </Typography>
       <Typography variant='caption' sx={{ display: 'block', mb: 1 }}>
-        You need the "Act on Behalf of Another User" privilege to use impersonation features. Please
-        contact your system administrator.
+        Für Impersonation wird die Berechtigung „Im Auftrag eines anderen Benutzers handeln“
+        benötigt. Bitte an den Systemadministrator wenden.
       </Typography>
       {onRetry && (
         <Box sx={{ mt: 1 }}>
@@ -34,7 +34,7 @@ const PrivilegeWarning: React.FC<PrivilegeWarningProps> = ({
             disabled={isRetrying}
             sx={{ fontSize: '0.75rem', py: 0.5, px: 1 }}
           >
-            {isRetrying ? 'Checking...' : 'Retry Check'}
+            {isRetrying ? 'Prüfe …' : 'Erneut prüfen'}
           </Button>
         </Box>
       )}

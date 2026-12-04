@@ -65,7 +65,7 @@ const UserSearchInput: React.FC<UserSearchInputProps> = ({
       }
 
       if (filteredFavorites.length > 0) {
-        options.push('Favorites');
+        options.push('Favoriten');
         options.push(...filteredFavorites);
       }
     }
@@ -79,7 +79,7 @@ const UserSearchInput: React.FC<UserSearchInputProps> = ({
 
       if (nonFavoriteResults.length > 0) {
         if (options.length > 0) {
-          options.push('Search Results');
+          options.push('Suchergebnisse');
         }
         options.push(...nonFavoriteResults);
       }
@@ -170,22 +170,22 @@ const UserSearchInput: React.FC<UserSearchInputProps> = ({
             }
           }}
           loading={isSearching}
-          loadingText='Searching users...'
+          loadingText='Benutzer werden gesucht …'
           noOptionsText={
             searchInput.length < 2
               ? favoriteUsers.length > 0
-                ? 'Your favorite users are shown above. Type to search for more users.'
-                : 'Type at least 2 characters to search for users'
-              : 'No users found'
+                ? 'Ihre bevorzugten Benutzer werden oben angezeigt. Tippen Sie, um weitere Benutzer zu suchen.'
+                : 'Geben Sie mindestens 2 Zeichen ein, um Benutzer zu suchen'
+              : 'Keine Benutzer gefunden'
           }
           clearOnBlur={false}
           selectOnFocus={false}
           disableClearable={false}
           groupBy={option => {
             if (favoriteUsers.some(fav => fav.systemuserid === option.systemuserid)) {
-              return 'Favorites';
+              return 'Favoriten';
             }
-            return searchInput.length >= 2 ? 'Search Results' : '';
+            return searchInput.length >= 2 ? 'Suchergebnisse' : '';
           }}
           renderGroup={params => (
             <Box key={params.key}>
@@ -201,7 +201,7 @@ const UserSearchInput: React.FC<UserSearchInputProps> = ({
                     gap: 1,
                   }}
                 >
-                  {params.group === 'Favorites' && (
+                  {params.group === 'Favoriten' && (
                     <HeartIcon
                       sx={{
                         color: 'error.main', // Use theme error color instead of hardcoded red
@@ -210,9 +210,9 @@ const UserSearchInput: React.FC<UserSearchInputProps> = ({
                     />
                   )}
                   {params.group}
-                  {params.group === 'Favorites' && (
+                  {params.group === 'Favoriten' && (
                     <Typography variant='caption' sx={{ ml: 'auto', color: 'text.secondary' }}>
-                      {favoriteUsers.length} saved
+                      {favoriteUsers.length} gespeichert
                     </Typography>
                   )}
                 </ListSubheader>
@@ -225,13 +225,13 @@ const UserSearchInput: React.FC<UserSearchInputProps> = ({
               {...params}
               variant='outlined'
               size='small'
-              label='Search Users'
+              label='Benutzer suchen'
               placeholder={
                 selectedUser
                   ? ''
                   : favoriteUsers.length > 0 && searchInput.length < 2
-                    ? '⭐ Favorites shown above, type to search more...'
-                    : '🔍 Search by name or email... (min 2 characters)'
+                    ? '⭐ Favoriten oben, tippen Sie für weitere …'
+                    : '🔍 Nach Name oder E-Mail suchen … (mind. 2 Zeichen)'
               }
               slotProps={{
                 input: {
@@ -257,13 +257,13 @@ const UserSearchInput: React.FC<UserSearchInputProps> = ({
               }}
               helperText={
                 selectedUser
-                  ? `Selected: ${selectedUser.internalemailaddress}`
+                  ? `Ausgewählt: ${selectedUser.internalemailaddress}`
                   : isSearching
-                    ? 'Searching...'
+                    ? 'Suche läuft …'
                     : searchInput.length >= 2 && searchResults.length === 0 && !isSearching
-                      ? 'No users found. Try a different search term.'
+                      ? 'Keine Benutzer gefunden. Versuchen Sie einen anderen Suchbegriff.'
                       : favoriteUsers.length > 0 && searchInput.length < 2
-                        ? `${favoriteUsers.length} favorite user${favoriteUsers.length === 1 ? '' : 's'} available`
+                        ? `${favoriteUsers.length} ${favoriteUsers.length === 1 ? 'bevorzugter Benutzer' : 'bevorzugte Benutzer'} verfügbar`
                         : ''
               }
             />
@@ -420,7 +420,7 @@ const UserSearchInput: React.FC<UserSearchInputProps> = ({
                   // This could be enhanced to show more detailed tips
                 }}
               >
-                Tips
+                Tipps
               </Button>
             )
           }
@@ -428,7 +428,7 @@ const UserSearchInput: React.FC<UserSearchInputProps> = ({
           {searchMessage}
           {hasMoreResults && (
             <Typography variant='caption' display='block' sx={{ mt: 1 }}>
-              💡 Tip: Be more specific in your search to see additional results
+              💡 Tipp: Präzisieren Sie Ihre Suche, um weitere Ergebnisse zu sehen
             </Typography>
           )}
         </Alert>
@@ -450,7 +450,7 @@ const UserSearchInput: React.FC<UserSearchInputProps> = ({
             borderRadius: 1,
           }}
         >
-          🎭 Impersonate
+          🎭 Impersonation starten
         </Button>
       )}
 

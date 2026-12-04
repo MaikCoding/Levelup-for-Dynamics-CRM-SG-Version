@@ -33,7 +33,7 @@ interface CodeMirrorEditorProps {
 const CodeMirrorEditorComponent: React.FC<CodeMirrorEditorProps> = ({
   value,
   onChange,
-  placeholder = '// Write your JavaScript code here...\n// Type "Xrm" to see available API methods\n// Press Ctrl+Space for autocomplete',
+  placeholder = '// Schreiben Sie hier Ihren JavaScript-Code …\n// Geben Sie "Xrm" ein, um verfügbare API-Methoden zu sehen\n// Strg+Leertaste für Autovervollständigung',
   maxLines = 500,
   readOnly = false,
   height = '400px',
@@ -156,7 +156,10 @@ const CodeMirrorEditorComponent: React.FC<CodeMirrorEditorProps> = ({
           from: 0,
           to: code.length,
           severity: 'error',
-          message: braceCount > 0 ? 'Missing closing brace(s)' : 'Extra closing brace(s)',
+          message:
+            braceCount > 0
+              ? 'Fehlende schließende geschweifte Klammer(n)'
+              : 'Überzählige schließende geschweifte Klammer(n)',
         });
       }
 
@@ -165,7 +168,10 @@ const CodeMirrorEditorComponent: React.FC<CodeMirrorEditorProps> = ({
           from: 0,
           to: code.length,
           severity: 'error',
-          message: parenCount > 0 ? 'Missing closing parenthesis' : 'Extra closing parenthesis',
+          message:
+            parenCount > 0
+              ? 'Fehlende schließende runde Klammer'
+              : 'Überzählige schließende runde Klammer',
         });
       }
 
@@ -174,19 +180,22 @@ const CodeMirrorEditorComponent: React.FC<CodeMirrorEditorProps> = ({
           from: 0,
           to: code.length,
           severity: 'error',
-          message: bracketCount > 0 ? 'Missing closing bracket(s)' : 'Extra closing bracket(s)',
+          message:
+            bracketCount > 0
+              ? 'Fehlende schließende eckige Klammer(n)'
+              : 'Überzählige schließende eckige Klammer(n)',
         });
       }
 
       // Check for dangerous patterns
       const dangerousPatterns = [
-        { pattern: /eval\s*\(/g, message: 'eval() function usage detected' },
-        { pattern: /Function\s*\(/g, message: 'Function constructor usage detected' },
-        { pattern: /setTimeout\s*\(/g, message: 'setTimeout() usage detected' },
-        { pattern: /setInterval\s*\(/g, message: 'setInterval() usage detected' },
-        { pattern: /document\.write/g, message: 'document.write() usage detected' },
-        { pattern: /innerHTML\s*=/g, message: 'innerHTML assignment detected' },
-        { pattern: /outerHTML\s*=/g, message: 'outerHTML assignment detected' },
+        { pattern: /eval\s*\(/g, message: 'Verwendung der Funktion eval() erkannt' },
+        { pattern: /Function\s*\(/g, message: 'Verwendung des Function-Konstruktors erkannt' },
+        { pattern: /setTimeout\s*\(/g, message: 'Verwendung von setTimeout() erkannt' },
+        { pattern: /setInterval\s*\(/g, message: 'Verwendung von setInterval() erkannt' },
+        { pattern: /document\.write/g, message: 'Verwendung von document.write() erkannt' },
+        { pattern: /innerHTML\s*=/g, message: 'Zuweisung an innerHTML erkannt' },
+        { pattern: /outerHTML\s*=/g, message: 'Zuweisung an outerHTML erkannt' },
       ];
 
       dangerousPatterns.forEach(({ pattern, message }) => {
@@ -196,7 +205,7 @@ const CodeMirrorEditorComponent: React.FC<CodeMirrorEditorProps> = ({
             from: match.index,
             to: match.index + match[0].length,
             severity: 'warning',
-            message: `Potentially unsafe pattern: ${message}`,
+            message: `Potenziell unsicheres Muster: ${message}`,
           });
         }
       });
@@ -347,23 +356,25 @@ const CodeMirrorEditorComponent: React.FC<CodeMirrorEditorProps> = ({
 
     // Check line count
     if (lines.length > maxLines) {
-      errors.push(`Code exceeds maximum of ${maxLines} lines (current: ${lines.length})`);
+      errors.push(
+        `Code überschreitet das Maximum von ${maxLines} Zeilen (aktuell: ${lines.length})`
+      );
     }
 
     // Check for potentially dangerous patterns
     const dangerousPatterns = [
-      { pattern: /eval\s*\(/, message: 'eval() function usage detected' },
-      { pattern: /Function\s*\(/, message: 'Function constructor usage detected' },
-      { pattern: /setTimeout\s*\(/, message: 'setTimeout() usage detected' },
-      { pattern: /setInterval\s*\(/, message: 'setInterval() usage detected' },
-      { pattern: /document\.write/, message: 'document.write() usage detected' },
-      { pattern: /innerHTML\s*=/, message: 'innerHTML assignment detected' },
-      { pattern: /outerHTML\s*=/, message: 'outerHTML assignment detected' },
+      { pattern: /eval\s*\(/, message: 'Verwendung der Funktion eval() erkannt' },
+      { pattern: /Function\s*\(/, message: 'Verwendung des Function-Konstruktors erkannt' },
+      { pattern: /setTimeout\s*\(/, message: 'Verwendung von setTimeout() erkannt' },
+      { pattern: /setInterval\s*\(/, message: 'Verwendung von setInterval() erkannt' },
+      { pattern: /document\.write/, message: 'Verwendung von document.write() erkannt' },
+      { pattern: /innerHTML\s*=/, message: 'Zuweisung an innerHTML erkannt' },
+      { pattern: /outerHTML\s*=/, message: 'Zuweisung an outerHTML erkannt' },
     ];
 
     dangerousPatterns.forEach(({ pattern, message }) => {
       if (pattern.test(value)) {
-        warnings.push(`Potentially unsafe pattern: ${message}`);
+        warnings.push(`Potenziell unsicheres Muster: ${message}`);
       }
     });
 
@@ -393,7 +404,7 @@ const CodeMirrorEditorComponent: React.FC<CodeMirrorEditorProps> = ({
       {/* Header with line count and validation status */}
       <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', mb: 1 }}>
         <Typography variant='subtitle2' sx={{ color: 'text.secondary' }}>
-          JavaScript Code Editor
+          JavaScript-Code-Editor
         </Typography>
         {showLineCount && (
           <Typography
@@ -404,7 +415,7 @@ const CodeMirrorEditorComponent: React.FC<CodeMirrorEditorProps> = ({
               fontWeight: lineCount > maxLines ? 'bold' : 'normal',
             }}
           >
-            {lineCount} / {maxLines} lines
+            {lineCount} / {maxLines} Zeilen
           </Typography>
         )}
       </Box>
@@ -543,9 +554,9 @@ const CodeMirrorEditorComponent: React.FC<CodeMirrorEditorProps> = ({
       {!readOnly && (
         <Box sx={{ mt: 1 }}>
           <Typography variant='caption' sx={{ color: 'text.secondary', fontStyle: 'italic' }}>
-            💡 Press Ctrl+Space for autocomplete • Use Enter or click to accept suggestions • Type
-            "Xrm." for full API • Supports snippets and parameter hints • Available: Xrm,
-            formContext, console, document
+            💡 Strg+Leertaste für Autovervollständigung • Vorschläge mit Enter oder Klick übernehmen
+            • „Xrm.“ eingeben für die vollständige API • Unterstützt Snippets und Parameterhinweise
+            • Verfügbar: Xrm, formContext, console, document
           </Typography>
         </Box>
       )}

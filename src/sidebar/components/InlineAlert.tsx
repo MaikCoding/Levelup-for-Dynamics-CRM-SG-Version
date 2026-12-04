@@ -27,7 +27,7 @@ const InlineAlert: React.FC<InlineAlertProps> = ({ open, onClose, message, sever
           severity={severity}
           variant='filled'
           action={
-            <IconButton aria-label='close' color='inherit' size='small' onClick={onClose}>
+            <IconButton aria-label='Schließen' color='inherit' size='small' onClick={onClose}>
               <Close fontSize='inherit' />
             </IconButton>
           }

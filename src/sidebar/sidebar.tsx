@@ -217,7 +217,9 @@ const App: React.FC = () => {
 
   const handleActionClick = async (id: DynamicsAction) => {
     if (!isConnected) {
-      setToastMessage('Please navigate to a Dynamics 365/Power Apps page to use this feature');
+      setToastMessage(
+        'Bitte eine Dynamics 365/Power Apps-Seite öffnen, um diese Funktion zu nutzen'
+      );
       setToastSeverity('warning');
       setToastOpen(true);
       return;
@@ -227,7 +229,7 @@ const App: React.FC = () => {
     if (id.startsWith('form:')) {
       if (!isConnected) {
         showInlineAlert(
-          'Form actions can only be used on Dynamics 365/Power Apps pages.',
+          'Formularaktionen sind nur auf Dynamics 365/Power Apps-Seiten verfügbar.',
           'warning'
         );
         return;
@@ -261,12 +263,12 @@ const App: React.FC = () => {
     try {
       const response = await messageService.sendMessage(id);
       if (!response.success) {
-        setToastMessage(`Action failed: ${response.error || 'Unknown error'}`);
+        setToastMessage(`Aktion fehlgeschlagen: ${response.error || 'Unbekannter Fehler'}`);
         setToastSeverity('error');
         setToastOpen(true);
       }
     } catch (error) {
-      setToastMessage(`Error: ${error instanceof Error ? error.message : 'Unknown error'}`);
+      setToastMessage(`Fehler: ${error instanceof Error ? error.message : 'Unbekannter Fehler'}`);
       setToastSeverity('error');
       setToastOpen(true);
     } finally {
@@ -277,14 +279,14 @@ const App: React.FC = () => {
   const handleDialogSubmit = async () => {
     if (dialogType === 'open-by-id') {
       if (!entityName.trim() || !recordId.trim()) {
-        setToastMessage('Entity name and record ID are required');
+        setToastMessage('Entitätsname und Datensatz-ID sind erforderlich');
         setToastSeverity('error');
         setToastOpen(true);
         return;
       }
     } else if (dialogType === 'new-record' || dialogType === 'open-list') {
       if (!entityName.trim()) {
-        setToastMessage('Entity name is required');
+        setToastMessage('Entitätsname ist erforderlich');
         setToastSeverity('error');
         setToastOpen(true);
         return;
@@ -316,13 +318,13 @@ const App: React.FC = () => {
         let successMessage = '';
         switch (dialogType) {
           case 'open-by-id':
-            successMessage = `Record opened: ${entityName} (${recordId})`;
+            successMessage = `Datensatz geöffnet: ${entityName} (${recordId})`;
             break;
           case 'new-record':
-            successMessage = `New ${entityName} record created`;
+            successMessage = `Neuer Datensatz (${entityName}) erstellt`;
             break;
           case 'open-list':
-            successMessage = `${entityName} list opened`;
+            successMessage = `Liste ${entityName} geöffnet`;
             break;
         }
         setToastMessage(successMessage);
@@ -331,12 +333,12 @@ const App: React.FC = () => {
         setEntityName('');
         setRecordId('');
       } else {
-        setToastMessage(`Action failed: ${response.error || 'Unknown error'}`);
+        setToastMessage(`Aktion fehlgeschlagen: ${response.error || 'Unbekannter Fehler'}`);
         setToastSeverity('error');
         setToastOpen(true);
       }
     } catch (error) {
-      setToastMessage(`Error: ${error instanceof Error ? error.message : 'Unknown error'}`);
+      setToastMessage(`Fehler: ${error instanceof Error ? error.message : 'Unbekannter Fehler'}`);
       setToastSeverity('error');
       setToastOpen(true);
     } finally {
@@ -352,7 +354,9 @@ const App: React.FC = () => {
 
   const openAdminCenter = async () => {
     if (!isConnected) {
-      setToastMessage('Please navigate to a Dynamics 365/Power Apps page to use this feature');
+      setToastMessage(
+        'Bitte eine Dynamics 365/Power Apps-Seite öffnen, um diese Funktion zu nutzen'
+      );
       setToastSeverity('warning');
       setToastOpen(true);
       return;
@@ -419,7 +423,7 @@ const App: React.FC = () => {
                 letterSpacing: '0.02em',
               }}
             >
-              for Dynamics 365
+              für Dynamics 365
             </Box>
           </Box>
         </Box>
@@ -456,7 +460,7 @@ const App: React.FC = () => {
               <>
                 {extensionConfig.showFormSection !== false && filteredFormActions.length > 0 && (
                   <ActionSection
-                    title='Form'
+                    title='Formular'
                     buttons={filteredFormActions}
                     onActionClick={handleActionClick}
                     onFavoriteToggle={handleFavoriteToggle}
@@ -501,11 +505,11 @@ const App: React.FC = () => {
             }}
           >
             <Box component='p' sx={{ margin: 0, fontWeight: 500 }}>
-              SIEVERS UP is available only on Microsoft Dynamics 365/Power Apps pages.
+              SIEVERS UP ist nur auf Microsoft Dynamics 365/Power Apps-Seiten verfügbar.
             </Box>
             <Box component='p' sx={{ fontSize: '0.875rem', margin: 0 }}>
-              Open or switch to a Dynamics 365/Power Apps tab to access actions, tools, and
-              commands.
+              Einen Dynamics 365/Power Apps-Tab öffnen oder dorthin wechseln, um Aktionen, Tools und
+              Befehle zu nutzen.
             </Box>
           </Box>
         )}
@@ -517,11 +521,11 @@ const App: React.FC = () => {
         onSubmit={handleDialogSubmit}
         title={
           dialogType === 'open-by-id'
-            ? 'Open Record by ID'
+            ? 'Datensatz per ID öffnen'
             : dialogType === 'new-record'
-              ? 'Create New Record'
+              ? 'Neuen Datensatz erstellen'
               : dialogType === 'open-list'
-                ? 'Open Entity List'
+                ? 'Entitätsliste öffnen'
                 : ''
         }
         type={dialogType}
@@ -555,7 +559,7 @@ const App: React.FC = () => {
           />
         </Box>
         <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
-          <Tooltip title='Join Power Platform Discord Community' placement='top'>
+          <Tooltip title='Der Power Platform Discord-Community beitreten' placement='top'>
             <IconButton
               size='small'
               onClick={openDiscord}
@@ -570,7 +574,7 @@ const App: React.FC = () => {
               <Forum fontSize='small' />
             </IconButton>
           </Tooltip>
-          <Tooltip title='Report an issue on GitHub' placement='top'>
+          <Tooltip title='Problem auf GitHub melden' placement='top'>
             <IconButton
               size='small'
               onClick={openGitHubIssues}

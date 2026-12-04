@@ -102,13 +102,13 @@ const CommunityCommands: React.FC<CommunityCommandsProps> = ({ onToast }) => {
         }));
 
         setCommands(processedCommands);
-        onToast(`Found ${processedCommands.length} community commands`, 'info');
+        onToast(`${processedCommands.length} Community-Befehle gefunden`, 'info');
       } else {
-        onToast(`Failed to load community commands: ${result.error}`, 'error');
+        onToast(`Community-Befehle konnten nicht geladen werden: ${result.error}`, 'error');
       }
     } catch (error) {
       console.error('Failed to load community commands:', error);
-      onToast('Failed to connect to community repository', 'error');
+      onToast('Verbindung zum Community-Repository fehlgeschlagen', 'error');
     } finally {
       setLoading(false);
     }
@@ -125,7 +125,7 @@ const CommunityCommands: React.FC<CommunityCommandsProps> = ({ onToast }) => {
       name: command.title.replace('New Command: ', ''),
       category: categoryLabel ? categoryLabel.replace('category:', '') : 'miscellaneous',
       tags: tagLabels.map((tag: string) => tag.replace('tag:', '')),
-      description: 'Community contributed command',
+      description: 'Von der Community beigetragener Befehl',
     };
   };
 
@@ -147,10 +147,10 @@ const CommunityCommands: React.FC<CommunityCommandsProps> = ({ onToast }) => {
 
         setCommands(processedCommands);
       } else {
-        onToast(`Search failed: ${result.error}`, 'error');
+        onToast(`Suche fehlgeschlagen: ${result.error}`, 'error');
       }
     } catch (error) {
-      onToast('Search failed', 'error');
+      onToast('Suche fehlgeschlagen', 'error');
     } finally {
       setLoading(false);
     }
@@ -169,7 +169,7 @@ const CommunityCommands: React.FC<CommunityCommandsProps> = ({ onToast }) => {
 
   const handleInstallCommand = async (command: CommunityCommand) => {
     if (!command.metadata?.name) {
-      onToast('Cannot install command: missing metadata', 'error');
+      onToast('Befehl kann nicht installiert werden: Metadaten fehlen', 'error');
       return;
     }
 
@@ -182,7 +182,7 @@ const CommunityCommands: React.FC<CommunityCommandsProps> = ({ onToast }) => {
 
       const commandData = {
         name: command.metadata.name,
-        description: command.metadata.description || 'Community command',
+        description: command.metadata.description || 'Community-Befehl',
         category: command.metadata.category,
         tags: command.metadata.tags || [],
         code: `// Community command: ${command.metadata.name}
@@ -208,10 +208,10 @@ ${command.metadata.name.replace(/\s+/g, '')}();`,
       };
 
       const newCommand = await CustomCommandsService.createCommand(commandData);
-      onToast(`Command "${command.metadata.name}" installed successfully!`, 'success');
+      onToast(`Befehl „${command.metadata.name}“ erfolgreich installiert!`, 'success');
     } catch (error) {
       console.error('Failed to install command:', error);
-      onToast('Failed to install command', 'error');
+      onToast('Befehl konnte nicht installiert werden', 'error');
     } finally {
       setInstalling(null);
     }
@@ -224,9 +224,9 @@ ${command.metadata.name.replace(/\s+/g, '')}();`,
           <Box display='flex' justifyContent='space-between' alignItems='center' mb={2}>
             <Typography variant='h6' sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
               <GitHubIcon />
-              Community Commands
+              Community-Befehle
             </Typography>
-            <Tooltip title='Refresh Commands'>
+            <Tooltip title='Befehle aktualisieren'>
               <IconButton onClick={loadCommunityCommands} disabled={loading} size='small'>
                 <RefreshIcon />
               </IconButton>
@@ -238,7 +238,7 @@ ${command.metadata.name.replace(/\s+/g, '')}();`,
             <TextField
               fullWidth
               size='small'
-              placeholder='Search community commands...'
+              placeholder='Community-Befehle durchsuchen …'
               value={searchQuery}
               onChange={e => setSearchQuery(e.target.value)}
               onKeyPress={e => e.key === 'Enter' && handleSearch()}
@@ -251,7 +251,7 @@ ${command.metadata.name.replace(/\s+/g, '')}();`,
                 endAdornment: (
                   <InputAdornment position='end'>
                     <Button onClick={handleSearch} size='small' disabled={loading}>
-                      Search
+                      Suchen
                     </Button>
                   </InputAdornment>
                 ),
@@ -262,7 +262,7 @@ ${command.metadata.name.replace(/\s+/g, '')}();`,
             {/* Category Filter */}
             <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 0.5 }}>
               <Chip
-                label='All Categories'
+                label='Alle Kategorien'
                 variant={selectedCategory === '' ? 'filled' : 'outlined'}
                 onClick={() => setSelectedCategory('')}
                 size='small'
@@ -290,7 +290,8 @@ ${command.metadata.name.replace(/\s+/g, '')}();`,
           ) : commands.length === 0 ? (
             <Alert severity='info'>
               <Typography variant='body2'>
-                No community commands found. Make sure GitHub integration is configured correctly.
+                Keine Community-Befehle gefunden. Stellen Sie sicher, dass die GitHub-Integration
+                korrekt konfiguriert ist.
               </Typography>
             </Alert>
           ) : (
@@ -307,7 +308,7 @@ ${command.metadata.name.replace(/\s+/g, '')}();`,
                       >
                         <Chip
                           icon={<CategoryIcon />}
-                          label={command.metadata?.category || 'uncategorized'}
+                          label={command.metadata?.category || 'ohne Kategorie'}
                           size='small'
                           variant='outlined'
                         />
@@ -329,7 +330,7 @@ ${command.metadata.name.replace(/\s+/g, '')}();`,
                   <AccordionDetails>
                     <Box sx={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
                       <Typography variant='body2' color='text.secondary'>
-                        {command.metadata?.description || 'No description available'}
+                        {command.metadata?.description || 'Keine Beschreibung verfügbar'}
                       </Typography>
 
                       {command.metadata?.tags && command.metadata.tags.length > 0 && (
@@ -356,7 +357,7 @@ ${command.metadata.name.replace(/\s+/g, '')}();`,
                           startIcon={<CodeIcon />}
                           onClick={() => handlePreviewCommand(command)}
                         >
-                          Preview
+                          Vorschau
                         </Button>
                         <Button
                           size='small'
@@ -371,7 +372,7 @@ ${command.metadata.name.replace(/\s+/g, '')}();`,
                           onClick={() => handleInstallCommand(command)}
                           disabled={installing === command.url}
                         >
-                          {installing === command.url ? 'Installing...' : 'Install'}
+                          {installing === command.url ? 'Wird installiert …' : 'Installieren'}
                         </Button>
                         <Button
                           size='small'
@@ -381,7 +382,7 @@ ${command.metadata.name.replace(/\s+/g, '')}();`,
                           target='_blank'
                           rel='noopener noreferrer'
                         >
-                          View on GitHub
+                          Auf GitHub anzeigen
                         </Button>
                       </Box>
                     </Box>
@@ -400,25 +401,25 @@ ${command.metadata.name.replace(/\s+/g, '')}();`,
         maxWidth='md'
         fullWidth
       >
-        <DialogTitle>Command Preview: {previewDialog.command?.metadata?.name}</DialogTitle>
+        <DialogTitle>Befehlsvorschau: {previewDialog.command?.metadata?.name}</DialogTitle>
         <DialogContent>
           <Alert severity='info' sx={{ mb: 2 }}>
             <Typography variant='body2'>
-              This is a preview of the community command. The actual implementation would be loaded
-              from the GitHub issue content.
+              Dies ist eine Vorschau des Community-Befehls. Die eigentliche Implementierung würde
+              aus dem Inhalt des GitHub Issues geladen.
             </Typography>
           </Alert>
 
           {previewDialog.command && (
             <Box sx={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
               <Typography variant='body2'>
-                <strong>Description:</strong> {previewDialog.command.metadata?.description}
+                <strong>Beschreibung:</strong> {previewDialog.command.metadata?.description}
               </Typography>
               <Typography variant='body2'>
-                <strong>Category:</strong> {previewDialog.command.metadata?.category}
+                <strong>Kategorie:</strong> {previewDialog.command.metadata?.category}
               </Typography>
               <Typography variant='body2'>
-                <strong>Author:</strong> {previewDialog.command.author}
+                <strong>Autor:</strong> {previewDialog.command.author}
               </Typography>
 
               <Link
@@ -428,14 +429,16 @@ ${command.metadata.name.replace(/\s+/g, '')}();`,
                 sx={{ display: 'flex', alignItems: 'center', gap: 0.5 }}
               >
                 <GitHubIcon fontSize='small' />
-                View full details on GitHub
+                Alle Details auf GitHub anzeigen
                 <LaunchIcon fontSize='small' />
               </Link>
             </Box>
           )}
         </DialogContent>
         <DialogActions>
-          <Button onClick={() => setPreviewDialog({ open: false, command: null })}>Close</Button>
+          <Button onClick={() => setPreviewDialog({ open: false, command: null })}>
+            Schließen
+          </Button>
           {previewDialog.command && (
             <Button
               variant='contained'
@@ -445,7 +448,7 @@ ${command.metadata.name.replace(/\s+/g, '')}();`,
                 setPreviewDialog({ open: false, command: null });
               }}
             >
-              Install Command
+              Befehl installieren
             </Button>
           )}
         </DialogActions>

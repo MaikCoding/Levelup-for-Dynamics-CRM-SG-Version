@@ -115,7 +115,7 @@ export class FormActions {
             solutionId: defaultSolution.solutionid,
             solutionFriendlyName: defaultSolution.friendlyname,
             usedDefaultSolution: true,
-            notificationMessage: `No custom preferred solution found. Using ${preferredSolution?.friendlyname ?? defaultSolution.friendlyname}. You can set your preferred solution in Power Platform Maker Portal.`,
+            notificationMessage: `Keine benutzerdefinierte bevorzugte Lösung gefunden. Verwendet wird ${preferredSolution?.friendlyname ?? defaultSolution.friendlyname}. Die bevorzugte Lösung kann im Power Platform Maker Portal festgelegt werden.`,
           };
         }
       } catch (defaultError) {
@@ -129,7 +129,7 @@ export class FormActions {
         solutionFriendlyName: 'Default Solution',
         usedDefaultSolution: true,
         notificationMessage:
-          'No custom preferred solution found. Using Default solution. You can set your preferred solution in Power Platform Maker Portal.',
+          'Keine benutzerdefinierte bevorzugte Lösung gefunden. Verwendet wird die Standardlösung. Die bevorzugte Lösung kann im Power Platform Maker Portal festgelegt werden.',
       };
     }
   }
@@ -158,7 +158,7 @@ export class FormActions {
       }
     });
 
-    return `Logical names displayed as clickable links (${processedCount} fields processed) - click any logical name to copy it to clipboard`;
+    return `Logische Namen als klickbare Links angezeigt (${processedCount} Felder verarbeitet) – Klick auf einen logischen Namen kopiert ihn in die Zwischenablage`;
   }
 
   /**
@@ -167,7 +167,7 @@ export class FormActions {
   clearLogicalNames(): string {
     const w = this.getWindow();
     w?.document.querySelectorAll('.levelup-logical-name').forEach(x => x.remove());
-    return 'Logical names cleared and original labels restored';
+    return 'Logische Namen entfernt und ursprüngliche Bezeichnungen wiederhergestellt';
   }
 
   /**v
@@ -228,7 +228,7 @@ export class FormActions {
       });
     });
 
-    return `${unlockCount} elements unlocked`;
+    return `${unlockCount} Elemente entsperrt`;
   }
 
   /**
@@ -265,7 +265,10 @@ export class FormActions {
       }
     } catch (_error) {
       // If XML parsing fails, fall back to the attribute-level change detection
-      DynamicsUtils.showToast('Unable to parse data XML, falling back to attribute checks', 'info');
+      DynamicsUtils.showToast(
+        'Daten-XML konnte nicht gelesen werden, Prüfung erfolgt über Attribute',
+        'info'
+      );
       // Fallback to the old method if XML parsing fails
       const attributes = xrm.Page.data.entity.attributes.get();
       attributes.forEach((attr: Xrm.Attributes.Attribute) => {
@@ -311,7 +314,7 @@ export class FormActions {
       DynamicsUtils.addStyles('levelup-changed-fields', styles);
     }
 
-    return `${changedFields.length} changed fields highlighted`;
+    return `${changedFields.length} geänderte Felder hervorgehoben`;
   }
 
   /**
@@ -326,7 +329,7 @@ export class FormActions {
     const recordUrl = `${orgUrl}/main.aspx?etn=${entityName}&id=${recordId}&pagetype=entityrecord`;
 
     // Show in a text dialog with copy functionality
-    DynamicsUtils.showTextDialog('Record URL', recordUrl);
+    DynamicsUtils.showTextDialog('Datensatz-URL', recordUrl);
     return recordUrl;
   }
 
@@ -336,7 +339,7 @@ export class FormActions {
   getRecordId(): string {
     const xrm = this.getXrm();
     const recordId = xrm.Page.data.entity.getId().replace(/[{}]/g, '');
-    DynamicsUtils.showTextDialog('Record ID', recordId);
+    DynamicsUtils.showTextDialog('Datensatz-ID', recordId);
     return recordId;
   }
 
@@ -352,7 +355,7 @@ export class FormActions {
     const webApiUrl = `${orgUrl}/api/data/v9.0/${DynamicsUtils.getEntityCollectionName(entityName)}(${recordId})`;
     Xrm.Navigation.openUrl(webApiUrl);
 
-    return 'Web API record opened in new tab';
+    return 'Datensatz in Web API in neuem Tab geöffnet';
   }
 
   /**
@@ -371,7 +374,7 @@ export class FormActions {
       }
     });
 
-    return `${refreshedCount} subgrids refreshed`;
+    return `${refreshedCount} Unterraster aktualisiert`;
   }
 
   /**
@@ -391,7 +394,7 @@ export class FormActions {
       });
 
     if (optionsetData.length === 0) {
-      return 'No option set controls found on this form';
+      return 'Keine OptionSet-Steuerelemente auf diesem Formular gefunden';
     }
 
     // Create separate tables for each optionset
@@ -410,8 +413,8 @@ export class FormActions {
 
       return {
         title: `${control.name}`,
-        description: `${rows.length} option(s) available`,
-        headers: ['OptionSet Name', 'OptionSet Value'],
+        description: `${rows.length} Option(en) verfügbar`,
+        headers: ['OptionSet-Name', 'OptionSet-Wert'],
         rows: rows,
       };
     });
@@ -422,13 +425,13 @@ export class FormActions {
     // Show popup with dual-pane layout for better navigation
     DynamicsUtils.createMuiPopup({
       id: 'levelup-optionset-popup',
-      title: `OptionSet Values (${optionsetData.length} controls)`,
+      title: `OptionSet-Werte (${optionsetData.length} Steuerelemente)`,
       tables: tables,
       layoutMode: layoutMode,
       showOpenInNewTab: true,
     });
 
-    return `Found ${optionsetData.length} option set control(s)`;
+    return `${optionsetData.length} OptionSet-Steuerelement(e) gefunden`;
   }
 
   /**
@@ -467,7 +470,7 @@ export class FormActions {
     });
     await Xrm.Navigation.openForm({ entityName: entityName, openInNewWindow: true }, parameters);
 
-    return 'Record cloned in new window';
+    return 'Datensatz in neuem Fenster geklont';
   }
 
   /**
@@ -487,9 +490,9 @@ export class FormActions {
     });
     Xrm.Navigation.openAlertDialog({
       title: 'Information',
-      text: 'Form refreshed without save. Autosave turned off.',
+      text: 'Formular ohne Speichern aktualisiert. Automatisches Speichern deaktiviert.',
     });
-    return 'Form refreshed with auto-save disabled';
+    return 'Formular aktualisiert, automatisches Speichern deaktiviert';
   }
 
   /**
@@ -523,14 +526,14 @@ export class FormActions {
           if (value === null || value === undefined) {
             displayValue = '[NULL]';
           } else if (value === '') {
-            displayValue = '[EMPTY STRING]';
+            displayValue = '[LEERER STRING]';
           } else if (value instanceof Date) {
             // Handle Date objects
             displayValue = value.toISOString();
           } else if (typeof value === 'object') {
             // Handle other objects but avoid double quotes for simple values
             if (Array.isArray(value)) {
-              displayValue = value.length === 0 ? '[empty array]' : value.join(', ');
+              displayValue = value.length === 0 ? '[leeres Array]' : value.join(', ');
             } else {
               // For objects, check if it's a simple value wrapped in quotes
               const stringified = JSON.stringify(value);
@@ -555,7 +558,7 @@ export class FormActions {
           // Add all fields regardless of value
           rows.push([key, displayValue]);
         } catch (e) {
-          rows.push([key, '[Error reading value]']);
+          rows.push([key, '[Fehler beim Lesen des Werts]']);
         }
       });
 
@@ -564,12 +567,12 @@ export class FormActions {
 
       DynamicsUtils.createMuiPopup({
         id: 'levelup-all-fields-popup',
-        title: `All Fields (${rows.length})`,
+        title: `Alle Felder (${rows.length})`,
         tables: [
           {
-            title: 'Field Values (Web API)',
-            headers: ['Field Name', 'Field Value'],
-            description: `${rows.length} field(s) returned via Web API for ${entityLogicalName}`,
+            title: 'Feldwerte (Web API)',
+            headers: ['Feldname', 'Feldwert'],
+            description: `${rows.length} Feld(er) über Web API für ${entityLogicalName} abgerufen`,
             rows,
           },
         ],
@@ -578,10 +581,10 @@ export class FormActions {
         showOpenInNewTab: true,
       });
 
-      return `Displayed ${rows.length} field(s) from Web API`;
+      return `${rows.length} Feld(er) aus Web API angezeigt`;
     } catch (error) {
-      DynamicsUtils.showToast('Error retrieving fields via Web API', 'error');
-      return 'Failed to retrieve fields via Web API';
+      DynamicsUtils.showToast('Fehler beim Abrufen der Felder über Web API', 'error');
+      return 'Felder konnten nicht über Web API abgerufen werden';
     }
   }
 
@@ -608,16 +611,19 @@ export class FormActions {
       Xrm.Navigation.openUrl(formEditorUrl);
 
       // Return success message
-      let successMessage = `Form editor opened for ${entityName} in solution: ${solutionInfo.solutionFriendlyName}`;
+      let successMessage = `Formular-Editor für ${entityName} in Lösung geöffnet: ${solutionInfo.solutionFriendlyName}`;
       if (solutionInfo.usedDefaultSolution && solutionInfo.notificationMessage) {
         successMessage += ` (${solutionInfo.notificationMessage})`;
       }
 
       return successMessage;
     } catch (error) {
-      const errorMessage = error instanceof Error ? error.message : 'Unknown error occurred';
-      DynamicsUtils.showToast(`Failed to open form editor: ${errorMessage}`, 'error');
-      throw new Error(`Failed to open form editor: ${errorMessage}`);
+      const errorMessage = error instanceof Error ? error.message : 'Unbekannter Fehler';
+      DynamicsUtils.showToast(
+        `Formular-Editor konnte nicht geöffnet werden: ${errorMessage}`,
+        'error'
+      );
+      throw new Error(`Formular-Editor konnte nicht geöffnet werden: ${errorMessage}`);
     }
   }
 
@@ -676,12 +682,12 @@ export class FormActions {
       // Define process type configurations with their respective URL patterns
       const processTypes = [
         {
-          title: 'Realtime Workflows',
+          title: 'Echtzeit-Workflows',
           filter: (w: WorkflowProcess) => w.category === 0 && w.type === 1 && w.mode === 1,
           urlType: 'classicworkflow', // Uses classic Dynamics URL
         },
         {
-          title: 'Background Workflows',
+          title: 'Hintergrund-Workflows',
           filter: (w: WorkflowProcess) => w.category === 0 && w.type === 1 && w.mode === 0,
           urlType: 'classicworkflow', // Uses classic Dynamics URLv
         },
@@ -691,17 +697,17 @@ export class FormActions {
           urlType: 'flow', // Modern flows use Power Automate portal
         },
         {
-          title: 'Business Rules',
+          title: 'Geschäftsregeln',
           filter: (w: WorkflowProcess) => w.category === 2,
           urlType: 'businessrule',
         },
         {
-          title: 'Business Process Flows',
+          title: 'Geschäftsprozessflüsse',
           filter: (w: WorkflowProcess) => w.category === 4,
           urlType: 'classicworkflow', // Uses classic Dynamics URL
         },
         {
-          title: 'Actions',
+          title: 'Aktionen',
           filter: (w: WorkflowProcess) => w.category === 3,
           urlType: 'classicworkflow', // Uses classic Dynamics URL
         },
@@ -717,7 +723,7 @@ export class FormActions {
 
         const rows = processes.map((process: WorkflowProcess) => {
           const name = process.name || 'N/A';
-          const description = process.description || 'No description';
+          const description = process.description || 'Keine Beschreibung';
 
           // Generate the correct URL based on process type
           let makerUrl: string;
@@ -739,11 +745,11 @@ export class FormActions {
           // Format status based on process type
           let status = '';
           if (
-            processType.title === 'Realtime Workflows' ||
-            processType.title === 'Background Workflows'
+            processType.title === 'Echtzeit-Workflows' ||
+            processType.title === 'Hintergrund-Workflows'
           ) {
             status = process.statecode_Formatted;
-          } else if (processType.title === 'Business Rules') {
+          } else if (processType.title === 'Geschäftsregeln') {
             status = `${process.statecode_Formatted} (${process.scope_Formatted})`;
           } else {
             status = process.statuscode_Formatted;
@@ -756,8 +762,8 @@ export class FormActions {
 
         tables.push({
           title: processType.title,
-          description: `${processes.length} ${processType.title.toLowerCase()} found`,
-          headers: ['Name', 'Description', 'Status', 'Owner'],
+          description: `${processes.length} ${processType.title} gefunden`,
+          headers: ['Name', 'Beschreibung', 'Status', 'Besitzer'],
           rows,
           allowHtmlInColumns: [0], // Allow HTML in the Name column
         });
@@ -768,7 +774,7 @@ export class FormActions {
       const customApiRows = await Promise.all(
         allCustomApis.map(async (api: CustomApiProcess) => {
           const name = api.uniquename || api.displayname || 'N/A';
-          const description = api.description || 'No description';
+          const description = api.description || 'Keine Beschreibung';
 
           // Custom APIs use classic Dynamics URL pattern
           const orgUrl = DynamicsUtils.getOrganizationUrl();
@@ -776,7 +782,7 @@ export class FormActions {
           const makerUrl = `${orgUrl}/main.aspx?appid=${appProperties.appId}&forceUCI=1&newWindow=true&pagetype=entityrecord&etn=customapi&id=${api.customapiid}`;
           const nameWithLink = `<a href="${makerUrl}" target="_blank" style="color: #2563eb; text-decoration: none; font-weight: 500;">${name}</a>`;
 
-          const status = `Active (${api.bindingtype === 1 ? 'Entity' : 'Global'})`;
+          const status = `Aktiv (${api.bindingtype === 1 ? 'Tabelle' : 'Global'})`;
           const owner = api._ownerid_value_Formatted || 'N/A';
 
           return [nameWithLink, description, status, owner];
@@ -785,8 +791,8 @@ export class FormActions {
 
       tables.push({
         title: 'Custom APIs',
-        description: `${allCustomApis.length} custom apis found`,
-        headers: ['Name', 'Description', 'Status', 'Owner'],
+        description: `${allCustomApis.length} Custom APIs gefunden`,
+        headers: ['Name', 'Beschreibung', 'Status', 'Besitzer'],
         rows: customApiRows,
         allowHtmlInColumns: [0], // Allow HTML in the Name column
       });
@@ -794,28 +800,31 @@ export class FormActions {
       // If no processes were found at all, show a friendly alert and return
       if (totalProcesses === 0) {
         Xrm.Navigation.openAlertDialog({
-          title: 'No processes found',
-          text: `No workflows, business rules, flows, BPFs, actions, or custom APIs were found for ${entityName}.`,
+          title: 'Keine Prozesse gefunden',
+          text: `Für ${entityName} wurden keine Workflows, Geschäftsregeln, Flows, Geschäftsprozessflüsse, Aktionen oder Custom APIs gefunden.`,
         });
 
-        return `No processes associated with ${entityName}`;
+        return `Keine Prozesse für ${entityName} vorhanden`;
       }
 
       // Use dual-pane layout for better navigation
       DynamicsUtils.createMuiPopup({
         id: 'levelup-table-processes-popup',
-        title: `Table Processes for ${entityName} (${totalProcesses} total)`,
+        title: `Tabellenprozesse für ${entityName} (${totalProcesses} gesamt)`,
         tables,
         layoutMode: 'dual-pane',
         showOpenInNewTab: true,
         enableSearch: true,
       });
 
-      return `Found ${totalProcesses} processes across ${tables.length} categories for ${entityName}. Click any process name to open in Power Apps maker portal (${solutionInfo.solutionFriendlyName}).`;
+      return `${totalProcesses} Prozesse in ${tables.length} Kategorien für ${entityName} gefunden. Klick auf einen Prozessnamen öffnet ihn im Power Apps Maker Portal (${solutionInfo.solutionFriendlyName}).`;
     } catch (error) {
-      const errorMessage = error instanceof Error ? error.message : 'Unknown error occurred';
-      DynamicsUtils.showToast(`Failed to load table processes: ${errorMessage}`, 'error');
-      throw new Error(`Failed to load table processes: ${errorMessage}`);
+      const errorMessage = error instanceof Error ? error.message : 'Unbekannter Fehler';
+      DynamicsUtils.showToast(
+        `Tabellenprozesse konnten nicht geladen werden: ${errorMessage}`,
+        'error'
+      );
+      throw new Error(`Tabellenprozesse konnten nicht geladen werden: ${errorMessage}`);
     }
   }
 }

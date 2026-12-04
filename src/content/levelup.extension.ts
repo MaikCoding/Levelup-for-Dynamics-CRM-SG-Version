@@ -386,7 +386,7 @@ export class LevelUpExtension {
     } catch (error) {
       this.sendResponse(requestId, {
         success: false,
-        error: error instanceof Error ? error.message : 'Unknown error',
+        error: error instanceof Error ? error.message : 'Unbekannter Fehler',
       });
     }
   }
@@ -402,12 +402,12 @@ export class LevelUpExtension {
   ): Promise<unknown> {
     const config = mappings.find(m => m.actionName === actionName);
     if (!config) {
-      throw new Error(`Unknown action: ${actionName}`);
+      throw new Error(`Unbekannte Aktion: ${actionName}`);
     }
 
     const method = (target as Record<string, Function>)[config.method];
     if (typeof method !== 'function') {
-      throw new Error(`Method ${config.method} not found on target object`);
+      throw new Error(`Methode ${config.method} im Zielobjekt nicht gefunden`);
     }
 
     const transformedData = config.dataTransformer ? config.dataTransformer(data) : undefined;
@@ -429,7 +429,7 @@ export class LevelUpExtension {
       // Return a user-friendly error message instead of throwing
       return {
         error:
-          'Form actions can only be used in the context of a form. You are currently on a different page type.',
+          'Formularaktionen können nur in einem Formular verwendet werden. Sie befinden sich gerade auf einem anderen Seitentyp.',
         success: false,
       };
     }
@@ -468,7 +468,7 @@ export class LevelUpExtension {
           return await AdminActions.checkUserPrivilege(privilegeData.privilegeName);
         } else {
           throw new Error(
-            'Invalid data for check-user-privilege action: privilegeName is required'
+            'Ungültige Daten für Aktion check-user-privilege: privilegeName ist erforderlich'
           );
         }
       case 'search-users':
@@ -478,12 +478,12 @@ export class LevelUpExtension {
           console.log('[levelup.extension] AdminActions.searchUsers returned:', result);
           return result;
         } else {
-          throw new Error('Invalid data for search-users action: query is required');
+          throw new Error('Ungültige Daten für Aktion search-users: query ist erforderlich');
         }
       case 'start-impersonation':
       case 'stop-impersonation':
       case 'get-impersonation-status':
-        throw new Error('Impersonation actions should be handled by background script');
+        throw new Error('Identitätswechsel-Aktionen werden vom Hintergrundskript verarbeitet');
       default:
         // Handle standard admin actions using the mapping
         return this.executeActionMethod(
@@ -501,10 +501,12 @@ export class LevelUpExtension {
         const executionData = data as { command: CustomCommand };
         return await CustomCommandsExecutor.executeCommand(executionData.command);
       } else {
-        throw new Error('Invalid data for custom command execution: command is required');
+        throw new Error(
+          'Ungültige Daten für Ausführung des benutzerdefinierten Befehls: command ist erforderlich'
+        );
       }
     } else {
-      throw new Error(`Unknown custom command action: ${actionName}`);
+      throw new Error(`Unbekannte Aktion für benutzerdefinierten Befehl: ${actionName}`);
     }
   }
 

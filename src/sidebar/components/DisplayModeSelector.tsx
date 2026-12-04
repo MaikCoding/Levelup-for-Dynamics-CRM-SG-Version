@@ -24,13 +24,13 @@ interface DisplayModeSelectorProps {
 
 const DISPLAY_MODE_CONFIG = {
   default: {
-    label: 'Default',
-    description: 'All features',
+    label: 'Standard',
+    description: 'Alle Funktionen',
     icon: DefaultIcon,
   },
   simple: {
-    label: 'Simple',
-    description: 'Only essential features',
+    label: 'Einfach',
+    description: 'Nur wesentliche Funktionen',
     icon: SimpleIcon,
   },
 } as const;
@@ -54,11 +54,11 @@ const DisplayModeSelector: React.FC<DisplayModeSelectorProps> = ({ currentMode, 
 
   return (
     <>
-      <Tooltip title='Display Mode'>
+      <Tooltip title='Anzeigemodus'>
         <IconButton
           onClick={handleClick}
           size='small'
-          aria-label='Display mode settings'
+          aria-label='Einstellungen zum Anzeigemodus'
           sx={{
             color: 'text.primary',
             '&:hover': {
@@ -103,7 +103,7 @@ const DisplayModeSelector: React.FC<DisplayModeSelectorProps> = ({ currentMode, 
             fontSize: '0.7rem',
           }}
         >
-          Display Mode
+          Anzeigemodus
         </Typography>
         <Divider />
 

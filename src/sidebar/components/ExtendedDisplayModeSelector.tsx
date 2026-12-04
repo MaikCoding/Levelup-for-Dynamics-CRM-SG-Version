@@ -24,13 +24,13 @@ interface ExtendedDisplayModeSelectorProps {
 
 const DISPLAY_MODE_CONFIG = {
   default: {
-    label: 'Default',
-    description: 'All features visible',
+    label: 'Standard',
+    description: 'Alle Funktionen sichtbar',
     icon: DefaultIcon,
   },
   simple: {
-    label: 'Simple',
-    description: 'Essential features only',
+    label: 'Einfach',
+    description: 'Nur wesentliche Funktionen',
     icon: SimpleIcon,
   },
 } as const;
@@ -56,11 +56,11 @@ const ExtendedDisplayModeSelector: React.FC<ExtendedDisplayModeSelectorProps> = 
 
   return (
     <>
-      <Tooltip title='Switch Sidebar Modes'>
+      <Tooltip title='Seitenleisten-Modus wechseln'>
         <IconButton
           onClick={handleClick}
           size='small'
-          aria-label='Switch Sidebar Modes'
+          aria-label='Seitenleisten-Modus wechseln'
           sx={{
             color: 'text.primary',
             '&:hover': {
@@ -106,7 +106,7 @@ const ExtendedDisplayModeSelector: React.FC<ExtendedDisplayModeSelectorProps> = 
             fontSize: '0.7rem',
           }}
         >
-          Display Mode
+          Anzeigemodus
         </Typography>
         <Divider />
 

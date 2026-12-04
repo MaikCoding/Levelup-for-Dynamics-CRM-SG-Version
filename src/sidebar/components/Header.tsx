@@ -26,11 +26,11 @@ const HeaderComponent: React.FC<HeaderProps> = ({ displayMode, onDisplayModeChan
         <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.5 }}>
           <DisplayModeSelector currentMode={displayMode} onModeChange={onDisplayModeChange} />
 
-          <Tooltip title={`Switch to ${isDarkMode ? 'light' : 'dark'} mode`}>
+          <Tooltip title={`Zum ${isDarkMode ? 'hellen Modus' : 'Dark Mode'} wechseln`}>
             <IconButton
               onClick={toggleTheme}
               size='small'
-              aria-label={`Switch to ${isDarkMode ? 'light' : 'dark'} mode`}
+              aria-label={`Zum ${isDarkMode ? 'hellen Modus' : 'Dark Mode'} wechseln`}
               sx={{
                 color: 'text.primary',
                 '&:hover': {
@@ -50,4 +50,3 @@ const HeaderComponent: React.FC<HeaderProps> = ({ displayMode, onDisplayModeChan
 const Header = React.memo(HeaderComponent);
 
 export default Header;
-

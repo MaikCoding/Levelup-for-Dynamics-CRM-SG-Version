@@ -701,7 +701,7 @@ export class TableDialog {
             )
             .join('')
         : `<tr class="empty-row">
-             <td colspan="${table.headers.length}">No data available</td>
+             <td colspan="${table.headers.length}">Keine Daten verfügbar</td>
            </tr>`;
 
     const tableHeaders = table.headers
@@ -759,7 +759,7 @@ export class TableDialog {
             )
             .join('')
         : `<tr class="empty-row">
-             <td colspan="${table.headers.length}">No data available</td>
+             <td colspan="${table.headers.length}">Keine Daten verfügbar</td>
            </tr>`;
 
     const tableHeaders = table.headers
@@ -778,7 +778,7 @@ export class TableDialog {
             type="text"
             class="levelup-table-search-input"
             id="${searchId}"
-            placeholder="Search..."
+            placeholder="Suchen …"
             data-table-id="${tableId}"
           />
           <button class="levelup-table-search-clear hidden" data-search-id="${searchId}">×</button>
@@ -815,7 +815,7 @@ export class TableDialog {
 
       return `
         <div class="${navClass}">
-          <div class="levelup-table-nav-title">Quick Navigation</div>
+          <div class="levelup-table-nav-title">Schnellnavigation</div>
           <div class="levelup-table-nav-links">
             ${navLinks}
           </div>
@@ -851,7 +851,7 @@ export class TableDialog {
 
     return `
 <!DOCTYPE html>
-<html lang="en">
+<html lang="de">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -972,7 +972,7 @@ export class TableDialog {
 
                     clearButton.classList.remove('hidden');
                     resultsDiv.style.display = 'block';
-                    resultsDiv.textContent = visibleCount + ' of ' + allRows.length + ' fields match "' + searchInput.value + '"';
+                    resultsDiv.textContent = visibleCount + ' von ' + allRows.length + ' Feldern entsprechen "' + searchInput.value + '"';
                 };
 
                 const clearSearch = () => {
@@ -1111,8 +1111,8 @@ export class TableDialog {
     let headerActions = '';
     if (options.showOpenInNewTab !== false) {
       headerActions += `
-        <button class="levelup-dialog-action-btn" data-action="open-new-tab" title="Open in new tab">
-          <span>↗</span> New Tab
+        <button class="levelup-dialog-action-btn" data-action="open-new-tab" title="In neuem Tab öffnen">
+          <span>↗</span> Neuer Tab
         </button>
       `;
     }
@@ -1129,7 +1129,7 @@ export class TableDialog {
             <span>${this.escapeHtml(options.title)}</span>
             <div class="levelup-dialog-header-actions">
               ${headerActions}
-              <button class="levelup-dialog-close" aria-label="Close dialog">×</button>
+              <button class="levelup-dialog-close" aria-label="Dialog schließen">×</button>
             </div>
           </div>
           <div class="${contentClasses.join(' ')}">
@@ -1439,7 +1439,7 @@ export class TableDialog {
         // Update UI
         clearButton.classList.remove('hidden');
         resultsDiv.style.display = 'block';
-        resultsDiv.textContent = `${visibleCount} of ${allRows.length} fields match "${searchInput.value}"`;
+        resultsDiv.textContent = `${visibleCount} von ${allRows.length} Feldern entsprechen "${searchInput.value}"`;
       };
 
       const clearSearch = () => {

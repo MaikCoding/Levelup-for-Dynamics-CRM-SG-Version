@@ -200,7 +200,7 @@ export const useImpersonation = (): UseImpersonationReturn => {
     async (user: UserToImpersonate) => {
       if (!user.azureactivedirectoryobjectid) {
         setError(
-          `Selected user does not have a valid Azure AD Object ID. Available properties: ${Object.keys(
+          `Der ausgewählte Benutzer hat keine gültige Azure AD-Objekt-ID. Verfügbare Eigenschaften: ${Object.keys(
             user
           ).join(', ')}`
         );
@@ -226,12 +226,12 @@ export const useImpersonation = (): UseImpersonationReturn => {
           // and then refresh the previous tab if needed. For normal flow, reload current.
           await reloadCurrentTab();
         } else {
-          setError(response.error || 'Failed to start impersonation');
+          setError(response.error || 'Impersonation konnte nicht gestartet werden');
         }
       } catch (error) {
         console.error('Error starting impersonation:', error);
         setError(
-          `Failed to start impersonation: ${error instanceof Error ? error.message : 'Unknown error'}`
+          `Impersonation konnte nicht gestartet werden: ${error instanceof Error ? error.message : 'Unbekannter Fehler'}`
         );
       }
     },
@@ -254,12 +254,12 @@ export const useImpersonation = (): UseImpersonationReturn => {
         await reloadCurrentTab();
       } else {
         console.error('Failed to stop impersonation:', response.error);
-        setError(response.error || 'Failed to stop impersonation');
+        setError(response.error || 'Impersonation konnte nicht beendet werden');
       }
     } catch (error) {
       console.error('Error stopping impersonation:', error);
       setError(
-        `Failed to stop impersonation: ${error instanceof Error ? error.message : 'Unknown error'}`
+        `Impersonation konnte nicht beendet werden: ${error instanceof Error ? error.message : 'Unbekannter Fehler'}`
       );
     }
   }, [reloadCurrentTab]);
@@ -287,13 +287,15 @@ export const useImpersonation = (): UseImpersonationReturn => {
           setSearchMessage(searchResult?.totalResultsMessage || '');
           setHasMoreResults(Boolean(searchResult?.hasMoreResults));
         } else {
-          setError(response?.error || 'Failed to search users');
+          setError(response?.error || 'Benutzersuche fehlgeschlagen');
           setSearchResults([]);
           setHasMoreResults(false);
         }
       } catch (error) {
         console.error('Error searching users:', error);
-        setError(`Search failed: ${error instanceof Error ? error.message : 'Unknown error'}`);
+        setError(
+          `Suche fehlgeschlagen: ${error instanceof Error ? error.message : 'Unbekannter Fehler'}`
+        );
         setSearchResults([]);
         setHasMoreResults(false);
       } finally {

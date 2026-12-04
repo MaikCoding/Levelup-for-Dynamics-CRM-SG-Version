@@ -90,7 +90,7 @@ export class GitHubApiService {
       console.error('Failed to generate issue URL:', error);
       return {
         success: false,
-        error: error instanceof Error ? error.message : 'Failed to generate issue URL',
+        error: error instanceof Error ? error.message : 'Issue-URL konnte nicht erstellt werden',
       };
     }
   }
@@ -113,7 +113,10 @@ export class GitHubApiService {
       console.error('Failed to generate collection issue URL:', error);
       return {
         success: false,
-        error: error instanceof Error ? error.message : 'Failed to generate collection issue URL',
+        error:
+          error instanceof Error
+            ? error.message
+            : 'Issue-URL für die Sammlung konnte nicht erstellt werden',
       };
     }
   }
@@ -289,13 +292,13 @@ ${commandData.additionalContext}`
       } else {
         return {
           success: false,
-          error: `Repository not accessible: ${response.status} ${response.statusText}`,
+          error: `Repository nicht erreichbar: ${response.status} ${response.statusText}`,
         };
       }
     } catch (error) {
       return {
         success: false,
-        error: error instanceof Error ? error.message : 'Network error',
+        error: error instanceof Error ? error.message : 'Netzwerkfehler',
       };
     }
   }
@@ -324,13 +327,13 @@ ${commandData.additionalContext}`
       } else {
         return {
           success: false,
-          error: `Failed to fetch repository info: ${response.status}`,
+          error: `Repository-Informationen konnten nicht abgerufen werden: ${response.status}`,
         };
       }
     } catch (error) {
       return {
         success: false,
-        error: error instanceof Error ? error.message : 'Network error',
+        error: error instanceof Error ? error.message : 'Netzwerkfehler',
       };
     }
   }
@@ -361,13 +364,13 @@ ${commandData.additionalContext}`
       } else {
         return {
           success: false,
-          error: `Search failed: ${response.status}`,
+          error: `Suche fehlgeschlagen: ${response.status}`,
         };
       }
     } catch (error) {
       return {
         success: false,
-        error: error instanceof Error ? error.message : 'Search error',
+        error: error instanceof Error ? error.message : 'Fehler bei der Suche',
       };
     }
   }

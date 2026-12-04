@@ -16,7 +16,7 @@ const InformationButton: React.FC = () => {
 
   return (
     <>
-      <Tooltip title='Extension information and stats' placement='top'>
+      <Tooltip title='Informationen und Statistiken zur Erweiterung' placement='top'>
         <IconButton
           size='small'
           onClick={handleClick}

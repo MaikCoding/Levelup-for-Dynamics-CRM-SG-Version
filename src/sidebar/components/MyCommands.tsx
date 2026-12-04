@@ -81,7 +81,7 @@ const MyCommands: React.FC<MyCommandsProps> = ({ onToast }) => {
       const commandsList = await CustomCommandsService.getAllCommands();
       setCommands(commandsList);
     } catch (error) {
-      onToast(`Failed to load commands: ${(error as Error).message}`, 'error');
+      onToast(`Befehle konnten nicht geladen werden: ${(error as Error).message}`, 'error');
     }
   };
 
@@ -92,12 +92,12 @@ const MyCommands: React.FC<MyCommandsProps> = ({ onToast }) => {
       });
 
       if (result.success) {
-        onToast(`Command executed successfully`, 'success');
+        onToast(`Befehl erfolgreich ausgeführt`, 'success');
       } else {
-        onToast(`Command execution failed: ${result.error}`, 'error');
+        onToast(`Ausführung des Befehls fehlgeschlagen: ${result.error}`, 'error');
       }
     } catch (error) {
-      onToast(`Command execution failed: ${(error as Error).message}`, 'error');
+      onToast(`Ausführung des Befehls fehlgeschlagen: ${(error as Error).message}`, 'error');
     }
   };
 
@@ -120,15 +120,15 @@ const MyCommands: React.FC<MyCommandsProps> = ({ onToast }) => {
     try {
       if (editorMode === 'create') {
         await CustomCommandsService.createCommand(command);
-        onToast('Command created successfully', 'success');
+        onToast('Befehl erfolgreich erstellt', 'success');
       } else if (editingCommand) {
         await CustomCommandsService.updateCommand(editingCommand.id, command);
-        onToast('Command updated successfully', 'success');
+        onToast('Befehl erfolgreich aktualisiert', 'success');
       }
       await loadCommands();
       setEditorOpen(false);
     } catch (error) {
-      onToast(`Failed to save command: ${(error as Error).message}`, 'error');
+      onToast(`Befehl konnte nicht gespeichert werden: ${(error as Error).message}`, 'error');
     }
   };
 
@@ -136,7 +136,7 @@ const MyCommands: React.FC<MyCommandsProps> = ({ onToast }) => {
     try {
       const testCommand: CustomCommand = {
         id: 'test-command',
-        name: 'Test Command',
+        name: 'Testbefehl',
         code: code,
         createdAt: Date.now(),
         updatedAt: Date.now(),
@@ -173,9 +173,9 @@ const MyCommands: React.FC<MyCommandsProps> = ({ onToast }) => {
     try {
       await CustomCommandsService.deleteCommand(selectedCommand.id);
       await loadCommands();
-      onToast('Command deleted successfully', 'success');
+      onToast('Befehl erfolgreich gelöscht', 'success');
     } catch (error) {
-      onToast(`Failed to delete command: ${(error as Error).message}`, 'error');
+      onToast(`Befehl konnte nicht gelöscht werden: ${(error as Error).message}`, 'error');
     } finally {
       setDeleteDialogOpen(false);
       setSelectedCommand(null);
@@ -213,9 +213,9 @@ const MyCommands: React.FC<MyCommandsProps> = ({ onToast }) => {
       a.click();
       document.body.removeChild(a);
       URL.revokeObjectURL(url);
-      onToast('Commands exported successfully', 'success');
+      onToast('Befehle erfolgreich exportiert', 'success');
     } catch (error) {
-      onToast(`Export failed: ${(error as Error).message}`, 'error');
+      onToast(`Export fehlgeschlagen: ${(error as Error).message}`, 'error');
     }
   };
 
@@ -233,7 +233,7 @@ const MyCommands: React.FC<MyCommandsProps> = ({ onToast }) => {
 
       await CustomCommandsService.importCommands(JSON.stringify(importPayload, null, 2));
       await loadCommands();
-      onToast(`Successfully imported ${commandsToImport.length} command(s)`, 'success');
+      onToast(`${commandsToImport.length} Befehl(e) erfolgreich importiert`, 'success');
 
       // Reset import state
       setImportDialogOpen(false);
@@ -242,7 +242,7 @@ const MyCommands: React.FC<MyCommandsProps> = ({ onToast }) => {
       setSelectedImportCommands(new Set());
       setImportUnderstand(false);
     } catch (error) {
-      onToast(`Import failed: ${(error as Error).message}`, 'error');
+      onToast(`Import fehlgeschlagen: ${(error as Error).message}`, 'error');
     }
   };
 
@@ -289,10 +289,10 @@ const MyCommands: React.FC<MyCommandsProps> = ({ onToast }) => {
       const result = await githubApiService.shareCollection(collectionData);
 
       if (result.success) {
-        onToast('Collection shared successfully with the community!', 'success');
+        onToast('Sammlung erfolgreich mit der Community geteilt!', 'success');
         setShareCollectionDialogOpen(false);
       } else {
-        throw new Error(result.error || 'Failed to share collection');
+        throw new Error(result.error || 'Sammlung konnte nicht geteilt werden');
       }
     } catch (error) {
       console.error('Share collection failed:', error);
@@ -377,7 +377,7 @@ const MyCommands: React.FC<MyCommandsProps> = ({ onToast }) => {
           </Tooltip>
 
           {/* Menu Button */}
-          <Tooltip title='Command options'>
+          <Tooltip title='Befehlsoptionen'>
             <IconButton
               onClick={e => handleMenuOpen(e, command)}
               sx={{
@@ -454,7 +454,7 @@ const MyCommands: React.FC<MyCommandsProps> = ({ onToast }) => {
                   userSelect: 'none',
                 }}
               >
-                Commands
+                Befehle
               </Typography>
               <Chip
                 label={commands.length}
@@ -473,7 +473,7 @@ const MyCommands: React.FC<MyCommandsProps> = ({ onToast }) => {
             </Box>
             <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
               <Box display='flex' gap={1}>
-                <Tooltip title='Import Commands'>
+                <Tooltip title='Befehle importieren'>
                   <IconButton
                     size='small'
                     onClick={e => {
@@ -485,7 +485,7 @@ const MyCommands: React.FC<MyCommandsProps> = ({ onToast }) => {
                     <ImportIcon />
                   </IconButton>
                 </Tooltip>
-                <Tooltip title='Export Commands'>
+                <Tooltip title='Befehle exportieren'>
                   <span>
                     <IconButton
                       size='small'
@@ -500,7 +500,7 @@ const MyCommands: React.FC<MyCommandsProps> = ({ onToast }) => {
                     </IconButton>
                   </span>
                 </Tooltip>
-                <Tooltip title='Share Collection'>
+                <Tooltip title='Sammlung teilen'>
                   <span>
                     <IconButton
                       size='small'
@@ -515,7 +515,7 @@ const MyCommands: React.FC<MyCommandsProps> = ({ onToast }) => {
                     </IconButton>
                   </span>
                 </Tooltip>
-                <Tooltip title='Create New Command'>
+                <Tooltip title='Neuen Befehl erstellen'>
                   <IconButton
                     size='small'
                     onClick={e => {
@@ -555,11 +555,11 @@ const MyCommands: React.FC<MyCommandsProps> = ({ onToast }) => {
                 >
                   <CodeIcon sx={{ fontSize: 48, mb: 2, opacity: 0.5 }} />
                   <Typography variant='body1' gutterBottom>
-                    No custom commands yet
+                    Noch keine eigenen Befehle
                   </Typography>
                   <Typography variant='body2' textAlign='center'>
-                    Create your first custom command to get started with automating Dynamics 365
-                    tasks.
+                    Erstellen Sie Ihren ersten eigenen Befehl, um Aufgaben in Dynamics 365 zu
+                    automatisieren.
                   </Typography>
                   <Button
                     variant='contained'
@@ -567,7 +567,7 @@ const MyCommands: React.FC<MyCommandsProps> = ({ onToast }) => {
                     onClick={handleCreateCommand}
                     sx={{ mt: 2 }}
                   >
-                    Create Command
+                    Befehl erstellen
                   </Button>
                 </Box>
               ) : (
@@ -593,11 +593,11 @@ const MyCommands: React.FC<MyCommandsProps> = ({ onToast }) => {
       >
         <MenuItem onClick={() => selectedCommand && handleEditCommand(selectedCommand)}>
           <EditIcon sx={{ mr: 1, fontSize: 20 }} />
-          Edit
+          Bearbeiten
         </MenuItem>
         <MenuItem onClick={() => selectedCommand && handleDeleteCommand(selectedCommand)}>
           <DeleteIcon sx={{ mr: 1, fontSize: 20 }} />
-          Delete
+          Löschen
         </MenuItem>
       </Menu>
 
@@ -621,17 +621,17 @@ const MyCommands: React.FC<MyCommandsProps> = ({ onToast }) => {
 
       {/* Delete Confirmation Dialog */}
       <Dialog open={deleteDialogOpen} onClose={() => setDeleteDialogOpen(false)}>
-        <DialogTitle>Delete Command</DialogTitle>
+        <DialogTitle>Befehl löschen</DialogTitle>
         <DialogContent>
           <Typography>
-            Are you sure you want to delete the command "{selectedCommand?.name}"? This action
-            cannot be undone.
+            Möchten Sie den Befehl „{selectedCommand?.name}“ wirklich löschen? Diese Aktion kann
+            nicht rückgängig gemacht werden.
           </Typography>
         </DialogContent>
         <DialogActions>
-          <Button onClick={() => setDeleteDialogOpen(false)}>Cancel</Button>
+          <Button onClick={() => setDeleteDialogOpen(false)}>Abbrechen</Button>
           <Button onClick={confirmDeleteCommand} color='error' variant='contained'>
-            Delete
+            Löschen
           </Button>
         </DialogActions>
       </Dialog>
@@ -649,12 +649,12 @@ const MyCommands: React.FC<MyCommandsProps> = ({ onToast }) => {
         <DialogTitle>
           <Box display='flex' alignItems='center' gap={1}>
             <ImportIcon />
-            Import Commands
+            Befehle importieren
           </Box>
         </DialogTitle>
         <DialogContent>
           <Typography variant='body2' color='text.secondary' mb={2}>
-            Paste the exported JSON data below to import commands:
+            Fügen Sie unten die exportierten JSON-Daten ein, um Befehle zu importieren:
           </Typography>
 
           <Box
@@ -663,7 +663,7 @@ const MyCommands: React.FC<MyCommandsProps> = ({ onToast }) => {
             onChange={(e: React.ChangeEvent<HTMLTextAreaElement>) =>
               handleImportDataChange(e.target.value)
             }
-            placeholder='Paste exported command data here...'
+            placeholder='Exportierte Befehlsdaten hier einfügen …'
             sx={{
               width: '100%',
               minHeight: 150,
@@ -693,8 +693,8 @@ const MyCommands: React.FC<MyCommandsProps> = ({ onToast }) => {
                 }}
               >
                 <Typography variant='subtitle1' sx={{ fontWeight: 600 }}>
-                  Select Commands to Import ({selectedImportCommands.size} of{' '}
-                  {importCommands.length} selected)
+                  Zu importierende Befehle auswählen ({selectedImportCommands.size} von{' '}
+                  {importCommands.length} ausgewählt)
                 </Typography>
                 <Button
                   size='small'
@@ -703,8 +703,8 @@ const MyCommands: React.FC<MyCommandsProps> = ({ onToast }) => {
                   onClick={handleImportSelectAll}
                 >
                   {selectedImportCommands.size === importCommands.length
-                    ? 'Deselect All'
-                    : 'Select All'}
+                    ? 'Auswahl aufheben'
+                    : 'Alle auswählen'}
                 </Button>
               </Box>
 
@@ -733,7 +733,7 @@ const MyCommands: React.FC<MyCommandsProps> = ({ onToast }) => {
                             <Box>
                               <Typography variant='subtitle2'>{command.name}</Typography>
                               <Typography variant='body2' color='text.secondary'>
-                                {command.description || 'No description'}
+                                {command.description || 'Keine Beschreibung'}
                               </Typography>
                             </Box>
                           }
@@ -749,17 +749,20 @@ const MyCommands: React.FC<MyCommandsProps> = ({ onToast }) => {
 
               <Alert severity='warning' icon={<WarningIcon />} sx={{ mb: 2 }}>
                 <Typography variant='body2' sx={{ fontWeight: 600, mb: 1 }}>
-                  Important: Review Code Before Importing
+                  Wichtig: Code vor dem Import prüfen
                 </Typography>
                 <Typography variant='body2' component='div'>
                   <ul style={{ margin: 0, paddingLeft: '1.5rem' }}>
-                    <li>Imported commands will have access to your Dynamics 365 environment</li>
-                    <li>Only import commands from trusted sources you recognize</li>
-                    <li>Review the JavaScript code in each command before execution</li>
+                    <li>Importierte Befehle haben Zugriff auf Ihre Dynamics 365-Umgebung</li>
+                    <li>Importieren Sie Befehle nur aus vertrauenswürdigen, bekannten Quellen</li>
+                    <li>Prüfen Sie den JavaScript-Code jedes Befehls vor der Ausführung</li>
                     <li>
-                      Commands may modify data, create records, or perform administrative actions
+                      Befehle können Daten ändern, Datensätze erstellen oder administrative Aktionen
+                      ausführen
                     </li>
-                    <li>You are responsible for any actions performed by imported commands</li>
+                    <li>
+                      Sie sind für alle Aktionen verantwortlich, die importierte Befehle ausführen
+                    </li>
                   </ul>
                 </Typography>
               </Alert>
@@ -773,7 +776,7 @@ const MyCommands: React.FC<MyCommandsProps> = ({ onToast }) => {
                 }
                 label={
                   <Typography variant='body2' sx={{ fontWeight: 600 }}>
-                    I understand the risks and have reviewed the commands I'm importing
+                    Ich verstehe die Risiken und habe die zu importierenden Befehle geprüft
                   </Typography>
                 }
                 sx={{ mb: 1 }}
@@ -791,7 +794,7 @@ const MyCommands: React.FC<MyCommandsProps> = ({ onToast }) => {
               setImportUnderstand(false);
             }}
           >
-            Cancel
+            Abbrechen
           </Button>
           <Button
             onClick={handleImportCommands}
@@ -804,8 +807,8 @@ const MyCommands: React.FC<MyCommandsProps> = ({ onToast }) => {
             }
             startIcon={<ImportIcon />}
           >
-            Import {selectedImportCommands.size > 0 ? `(${selectedImportCommands.size})` : ''}{' '}
-            Commands
+            {selectedImportCommands.size > 0 ? `${selectedImportCommands.size} ` : ''}Befehle
+            importieren
           </Button>
         </DialogActions>
       </Dialog>

@@ -35,20 +35,20 @@ const ThemeSwitchButtons: React.FC = () => {
         },
       }}
     >
-      <Tooltip title='Switch to light mode' arrow placement='top'>
+      <Tooltip title='Zum hellen Modus wechseln' arrow placement='top'>
         <Button
           onClick={() => mode !== 'light' && toggleTheme()}
           variant={mode === 'light' ? 'contained' : 'outlined'}
-          aria-label='Switch to light mode'
+          aria-label='Zum hellen Modus wechseln'
         >
           <LightMode fontSize='small' />
         </Button>
       </Tooltip>
-      <Tooltip title='Switch to dark mode' arrow placement='top'>
+      <Tooltip title='Zum Dark Mode wechseln' arrow placement='top'>
         <Button
           onClick={() => mode !== 'dark' && toggleTheme()}
           variant={mode === 'dark' ? 'contained' : 'outlined'}
-          aria-label='Switch to dark mode'
+          aria-label='Zum Dark Mode wechseln'
         >
           <DarkMode fontSize='small' />
         </Button>

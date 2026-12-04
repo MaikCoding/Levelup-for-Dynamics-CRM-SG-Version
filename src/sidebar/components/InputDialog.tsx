@@ -99,12 +99,12 @@ const InputDialog = ({
 
       // Fallback to common entities if fetch fails
       setEntities([
-        { logicalName: 'account', displayName: 'Account' },
-        { logicalName: 'contact', displayName: 'Contact' },
-        { logicalName: 'opportunity', displayName: 'Opportunity' },
+        { logicalName: 'account', displayName: 'Firma' },
+        { logicalName: 'contact', displayName: 'Kontakt' },
+        { logicalName: 'opportunity', displayName: 'Verkaufschance' },
         { logicalName: 'lead', displayName: 'Lead' },
-        { logicalName: 'case', displayName: 'Case' },
-        { logicalName: 'systemuser', displayName: 'User' },
+        { logicalName: 'case', displayName: 'Fall' },
+        { logicalName: 'systemuser', displayName: 'Benutzer' },
         { logicalName: 'team', displayName: 'Team' },
       ]);
     } finally {
@@ -142,8 +142,8 @@ const InputDialog = ({
             {...params}
             autoFocus={autoFocus}
             margin='dense'
-            label='Entity Name'
-            placeholder='Start typing or select an entity...'
+            label='Entitätsname'
+            placeholder='Tippen oder Entität auswählen …'
             fullWidth
             variant='outlined'
           />
@@ -161,8 +161,8 @@ const InputDialog = ({
             {renderEntityField(true)}
             <TextField
               margin='dense'
-              label='Record ID'
-              placeholder='e.g., 12345678-1234-1234-1234-123456789abc'
+              label='Datensatz-ID'
+              placeholder='z. B. 12345678-1234-1234-1234-123456789abc'
               fullWidth
               variant='outlined'
               value={recordId}
@@ -182,13 +182,13 @@ const InputDialog = ({
   const getSubmitLabel = () => {
     switch (type) {
       case 'open-by-id':
-        return 'Open Record';
+        return 'Datensatz öffnen';
       case 'new-record':
-        return 'Create New';
+        return 'Neu erstellen';
       case 'open-list':
-        return 'Open List';
+        return 'Liste öffnen';
       default:
-        return 'Submit';
+        return 'Absenden';
     }
   };
 
@@ -212,7 +212,7 @@ const InputDialog = ({
       </DialogContent>
       <DialogActions>
         <Button onClick={onClose} color='inherit'>
-          Cancel
+          Abbrechen
         </Button>
         <Button onClick={onSubmit} variant='contained' disabled={!isValid()}>
           {getSubmitLabel()}
@@ -223,4 +223,3 @@ const InputDialog = ({
 };
 
 export default InputDialog;
-

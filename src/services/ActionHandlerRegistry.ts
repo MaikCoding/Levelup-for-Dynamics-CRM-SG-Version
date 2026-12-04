@@ -184,12 +184,12 @@ export class ActionHandlerRegistry {
         // Command ID passed (alternative method)
         const foundCommand = await CustomCommandsService.getCommand(commandData.commandId);
         if (!foundCommand) {
-          throw new Error(`Custom command not found: ${commandData.commandId}`);
+          throw new Error(`Eigener Befehl nicht gefunden: ${commandData.commandId}`);
         }
         command = foundCommand;
       } else {
         throw new Error(
-          'Either command object or commandId is required for custom command execution'
+          'Für die Ausführung eines eigenen Befehls ist entweder ein Befehlsobjekt oder eine commandId erforderlich'
         );
       }
 
@@ -209,7 +209,7 @@ export class ActionHandlerRegistry {
     try {
       const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
       if (!tab?.id) {
-        throw new Error('No active tab found');
+        throw new Error('Kein aktiver Tab gefunden');
       }
 
       const result = await chrome.tabs.sendMessage(tab.id, {

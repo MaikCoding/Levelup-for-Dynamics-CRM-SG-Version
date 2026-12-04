@@ -129,14 +129,14 @@ messageService.registerHandler(
     if (!targetTabId || !tabUrl) {
       const [currentTab] = await chrome.tabs.query({ active: true, currentWindow: true });
       if (!currentTab?.id || !currentTab?.url) {
-        throw new Error('No active tab found');
+        throw new Error('Kein aktiver Tab gefunden');
       }
       targetTabId = currentTab.id;
       tabUrl = currentTab.url;
     }
 
     if (!userData) {
-      throw new Error('No user provided for impersonation');
+      throw new Error('Kein Benutzer für die Impersonation angegeben');
     }
 
     // Always start impersonation in the resolved target tab
@@ -154,7 +154,7 @@ messageService.registerHandler(
     if (!targetTabId) {
       const [currentTab] = await chrome.tabs.query({ active: true, currentWindow: true });
       if (!currentTab?.id) {
-        throw new Error('No active tab found');
+        throw new Error('Kein aktiver Tab gefunden');
       }
       targetTabId = currentTab.id;
     }
@@ -229,7 +229,7 @@ try {
   chrome.contextMenus.removeAll(() => {
     chrome.contextMenus.create({
       id: 'levelup-open',
-      title: 'Open SIEVERS UP Sidebar',
+      title: 'SIEVERS UP-Seitenleiste öffnen',
       contexts: ['page'],
     });
   });
@@ -391,7 +391,7 @@ chrome.runtime.onMessage.addListener(
             // Fallback to active tab
             const [currentTab] = await chrome.tabs.query({ active: true, currentWindow: true });
             if (!currentTab?.id || !currentTab?.url) {
-              throw new Error('No active tab found');
+              throw new Error('Kein aktiver Tab gefunden');
             }
 
             await impersonationService.startImpersonation(
@@ -403,7 +403,7 @@ chrome.runtime.onMessage.addListener(
           } catch (error) {
             sendResponse({
               success: false,
-              error: error instanceof Error ? error.message : 'Unknown error',
+              error: error instanceof Error ? error.message : 'Unbekannter Fehler',
             });
           }
         })();
@@ -426,7 +426,7 @@ chrome.runtime.onMessage.addListener(
             // Fallback to active tab
             const [currentTab] = await chrome.tabs.query({ active: true, currentWindow: true });
             if (!currentTab?.id) {
-              throw new Error('No active tab found');
+              throw new Error('Kein aktiver Tab gefunden');
             }
 
             await impersonationService.stopImpersonation(currentTab.id);
@@ -434,7 +434,7 @@ chrome.runtime.onMessage.addListener(
           } catch (error) {
             sendResponse({
               success: false,
-              error: error instanceof Error ? error.message : 'Unknown error',
+              error: error instanceof Error ? error.message : 'Unbekannter Fehler',
             });
           }
         })();

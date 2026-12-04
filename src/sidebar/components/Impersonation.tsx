@@ -47,12 +47,12 @@ const Impersonation = () => {
           {(hasImpersonationPrivilege === null || isCheckingPrivilege) && (
             <CircularProgress size={20} />
           )}
-          {hasImpersonationPrivilege === false && <Chip label='No Access' color='error' />}
+          {hasImpersonationPrivilege === false && <Chip label='Kein Zugriff' color='error' />}
           {hasImpersonationPrivilege === true && (
             <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
               {isCheckingStatus && <CircularProgress size={16} />}
               <Chip
-                label={isImpersonating ? 'Active' : 'Inactive'}
+                label={isImpersonating ? 'Aktiv' : 'Inaktiv'}
                 color={isImpersonating ? 'success' : 'default'}
               />
             </Box>
@@ -107,4 +107,3 @@ const Impersonation = () => {
 };
 
 export default Impersonation;
-

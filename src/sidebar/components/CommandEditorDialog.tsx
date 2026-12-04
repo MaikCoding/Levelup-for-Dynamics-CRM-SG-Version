@@ -92,13 +92,13 @@ const CommandEditorDialogComponent: React.FC<CommandEditorDialogProps> = ({
     // Final validation
     if (!name.trim()) {
       console.log('[CommandEditorDialog] Validation failed: missing name');
-      setValidationErrors(['Command name is required']);
+      setValidationErrors(['Befehlsname ist erforderlich']);
       return;
     }
 
     if (!code.trim()) {
       console.log('[CommandEditorDialog] Validation failed: missing code');
-      setValidationErrors(['Command code is required']);
+      setValidationErrors(['Befehlscode ist erforderlich']);
       return;
     }
 
@@ -120,7 +120,7 @@ const CommandEditorDialogComponent: React.FC<CommandEditorDialogProps> = ({
       handleClose();
     } catch (error) {
       console.error('[CommandEditorDialog] onSave failed:', error);
-      setValidationErrors([`Failed to save command: ${(error as Error).message}`]);
+      setValidationErrors([`Befehl konnte nicht gespeichert werden: ${(error as Error).message}`]);
     } finally {
       setIsLoading(false);
     }
@@ -128,17 +128,20 @@ const CommandEditorDialogComponent: React.FC<CommandEditorDialogProps> = ({
 
   const handleTest = async () => {
     if (!code.trim()) {
-      setTestResult({ success: false, error: 'No code to test' });
+      setTestResult({ success: false, error: 'Kein Code zum Testen vorhanden' });
       return;
     }
 
     if (validationErrors.length > 0) {
-      setTestResult({ success: false, error: 'Please fix validation errors before testing' });
+      setTestResult({
+        success: false,
+        error: 'Bitte beheben Sie vor dem Testen die Validierungsfehler',
+      });
       return;
     }
 
     if (!onTest) {
-      setTestResult({ success: false, error: 'Test functionality not available' });
+      setTestResult({ success: false, error: 'Testfunktion nicht verfügbar' });
       return;
     }
 
@@ -151,7 +154,7 @@ const CommandEditorDialogComponent: React.FC<CommandEditorDialogProps> = ({
     } catch (error) {
       setTestResult({
         success: false,
-        error: `Test execution failed: ${(error as Error).message}`,
+        error: `Testausführung fehlgeschlagen: ${(error as Error).message}`,
       });
     } finally {
       setIsLoading(false);
@@ -168,7 +171,7 @@ const CommandEditorDialogComponent: React.FC<CommandEditorDialogProps> = ({
   };
 
   const getDialogTitle = () => {
-    return mode === 'create' ? 'Create Custom Command' : `Edit Command: ${command?.name}`;
+    return mode === 'create' ? 'Eigenen Befehl erstellen' : `Befehl bearbeiten: ${command?.name}`;
   };
 
   return (
@@ -199,7 +202,7 @@ const CommandEditorDialogComponent: React.FC<CommandEditorDialogProps> = ({
           <CodeIcon sx={{ color: 'primary.main' }} />
           <Typography variant='h6'>{getDialogTitle()}</Typography>
         </Box>
-        <Tooltip title='Close' arrow>
+        <Tooltip title='Schließen' arrow>
           <IconButton onClick={handleClose} size='small'>
             <CloseIcon />
           </IconButton>
@@ -210,15 +213,15 @@ const CommandEditorDialogComponent: React.FC<CommandEditorDialogProps> = ({
         {/* Command Metadata */}
         <Box sx={{ display: 'flex', gap: 2, pt: 2 }}>
           <TextField
-            label='Command Name'
+            label='Befehlsname'
             value={name}
             onChange={e => setName(e.target.value)}
             required
             fullWidth
             variant='outlined'
-            placeholder='e.g., Get Current User Info'
+            placeholder='z. B. Infos zum aktuellen Benutzer abrufen'
             error={!name.trim() && validationErrors.some(e => e.includes('name'))}
-            helperText={!name.trim() ? 'Required field' : 'Unique name for your command'}
+            helperText={!name.trim() ? 'Pflichtfeld' : 'Eindeutiger Name für Ihren Befehl'}
           />
           <TextField
             label='Icon'
@@ -233,7 +236,7 @@ const CommandEditorDialogComponent: React.FC<CommandEditorDialogProps> = ({
               minWidth: 100,
               maxWidth: 100,
             }}
-            helperText='Enter emoji or 1-2 chars'
+            helperText='Emoji oder 1–2 Zeichen'
             slotProps={{
               input: {
                 sx: {
@@ -248,15 +251,15 @@ const CommandEditorDialogComponent: React.FC<CommandEditorDialogProps> = ({
         </Box>
 
         <TextField
-          label='Description (Optional)'
+          label='Beschreibung (optional)'
           value={description}
           onChange={e => setDescription(e.target.value)}
           fullWidth
           multiline
           rows={2}
           variant='outlined'
-          placeholder='Brief description of what this command does...'
-          helperText='Optional description to help you remember what this command does'
+          placeholder='Kurze Beschreibung, was dieser Befehl tut …'
+          helperText='Optionale Beschreibung als Gedächtnisstütze, was dieser Befehl tut'
         />
 
         {/* Code Editor */}
@@ -279,11 +282,11 @@ const CommandEditorDialogComponent: React.FC<CommandEditorDialogProps> = ({
             sx={{ mt: 1 }}
           >
             <Typography variant='subtitle2' sx={{ fontWeight: 'bold' }}>
-              {testResult.success ? 'Test Successful' : 'Test Failed'}
+              {testResult.success ? 'Test erfolgreich' : 'Test fehlgeschlagen'}
             </Typography>
             {testResult.success && testResult.result !== undefined && (
               <Typography variant='body2' sx={{ mt: 0.5, fontFamily: 'monospace' }}>
-                Result: {JSON.stringify(testResult.result, null, 2)}
+                Ergebnis: {JSON.stringify(testResult.result, null, 2)}
               </Typography>
             )}
             {!testResult.success && testResult.error && (
@@ -298,7 +301,7 @@ const CommandEditorDialogComponent: React.FC<CommandEditorDialogProps> = ({
         {validationWarnings.length > 0 && (
           <Alert severity='warning' icon={<WarningIcon />}>
             <Typography variant='subtitle2' sx={{ fontWeight: 'bold' }}>
-              Warnings ({validationWarnings.length})
+              Warnungen ({validationWarnings.length})
             </Typography>
             <Box component='ul' sx={{ mt: 0.5, mb: 0, pl: 2 }}>
               {validationWarnings.map((warning, index) => (
@@ -325,7 +328,7 @@ const CommandEditorDialogComponent: React.FC<CommandEditorDialogProps> = ({
             sx={{ mb: 1, display: 'flex', alignItems: 'center', gap: 1 }}
           >
             <CodeIcon fontSize='small' />
-            Quick Reference
+            Kurzreferenz
           </Typography>
           <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 0.5 }}>
             {[
@@ -353,7 +356,7 @@ const CommandEditorDialogComponent: React.FC<CommandEditorDialogProps> = ({
 
       <DialogActions sx={{ p: 2, gap: 1 }}>
         <Button onClick={handleClose} disabled={isLoading}>
-          Cancel
+          Abbrechen
         </Button>
 
         {onTest && (
@@ -363,7 +366,7 @@ const CommandEditorDialogComponent: React.FC<CommandEditorDialogProps> = ({
             startIcon={<TestIcon />}
             variant='outlined'
           >
-            Test Code
+            Code testen
           </Button>
         )}
 
@@ -373,7 +376,11 @@ const CommandEditorDialogComponent: React.FC<CommandEditorDialogProps> = ({
           startIcon={<SaveIcon />}
           variant='contained'
         >
-          {isLoading ? 'Saving...' : mode === 'create' ? 'Create Command' : 'Update Command'}
+          {isLoading
+            ? 'Wird gespeichert …'
+            : mode === 'create'
+              ? 'Befehl erstellen'
+              : 'Befehl aktualisieren'}
         </Button>
       </DialogActions>
     </Dialog>

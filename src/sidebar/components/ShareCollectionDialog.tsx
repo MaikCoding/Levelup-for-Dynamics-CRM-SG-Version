@@ -89,7 +89,12 @@ const commonTags = [
   'utilities',
 ];
 
-const steps = ['Select Commands', 'Collection Details', 'Safety & Quality', 'Preview & Share'];
+const steps = [
+  'Befehle auswählen',
+  'Details zur Sammlung',
+  'Sicherheit & Qualität',
+  'Vorschau & Teilen',
+];
 
 const ShareCollectionDialog: React.FC<ShareCollectionDialogProps> = ({
   open,
@@ -168,29 +173,31 @@ const ShareCollectionDialog: React.FC<ShareCollectionDialogProps> = ({
     switch (step) {
       case 0: // Select Commands
         if (selectedCommands.size === 0) {
-          newErrors.push('Please select at least one command to share');
+          newErrors.push('Bitte wählen Sie mindestens einen Befehl zum Teilen aus');
         }
         break;
       case 1: // Collection Details
         if (!collectionName.trim()) {
-          newErrors.push('Collection name is required');
+          newErrors.push('Name der Sammlung ist erforderlich');
         }
         if (!description.trim()) {
-          newErrors.push('Collection description is required');
+          newErrors.push('Beschreibung der Sammlung ist erforderlich');
         } else if (description.length < 20) {
-          newErrors.push('Description should be at least 20 characters');
+          newErrors.push('Die Beschreibung sollte mindestens 20 Zeichen lang sein');
         }
         if (!author.trim()) {
-          newErrors.push('Author name is required');
+          newErrors.push('Name des Autors ist erforderlich');
         }
         if (!category.trim()) {
-          newErrors.push('Category is required');
+          newErrors.push('Kategorie ist erforderlich');
         }
         break;
       case 2: // Safety & Quality
         const requiredChecks = Object.values(safetyChecklist);
         if (!requiredChecks.every(checked => checked)) {
-          newErrors.push('All safety and quality items must be confirmed before sharing');
+          newErrors.push(
+            'Vor dem Teilen müssen alle Sicherheits- und Qualitätspunkte bestätigt werden'
+          );
         }
         break;
     }
@@ -276,7 +283,7 @@ const ShareCollectionDialog: React.FC<ShareCollectionDialogProps> = ({
       setShareComplete(true);
       setActiveStep(steps.length); // Move to success step
     } catch (error) {
-      setErrors([`Failed to share collection: ${(error as Error).message}`]);
+      setErrors([`Sammlung konnte nicht geteilt werden: ${(error as Error).message}`]);
     } finally {
       setIsSharing(false);
     }
@@ -292,7 +299,7 @@ const ShareCollectionDialog: React.FC<ShareCollectionDialogProps> = ({
         return (
           <Box>
             <Typography variant='body2' color='text.secondary' mb={2}>
-              Select the commands you want to include in this collection:
+              Wählen Sie die Befehle aus, die diese Sammlung enthalten soll:
             </Typography>
 
             <Box mb={2}>
@@ -302,10 +309,10 @@ const ShareCollectionDialog: React.FC<ShareCollectionDialogProps> = ({
                 onClick={handleSelectAll}
                 startIcon={<CollectionIcon />}
               >
-                {selectedCommands.size === commands.length ? 'Deselect All' : 'Select All'}
+                {selectedCommands.size === commands.length ? 'Auswahl aufheben' : 'Alle auswählen'}
               </Button>
               <Typography variant='body2' color='text.secondary' mt={1}>
-                {selectedCommands.size} of {commands.length} commands selected
+                {selectedCommands.size} von {commands.length} Befehlen ausgewählt
               </Typography>
             </Box>
 
@@ -324,7 +331,7 @@ const ShareCollectionDialog: React.FC<ShareCollectionDialogProps> = ({
                         <Box>
                           <Typography variant='subtitle2'>{command.name}</Typography>
                           <Typography variant='body2' color='text.secondary'>
-                            {command.description || 'No description'}
+                            {command.description || 'Keine Beschreibung'}
                           </Typography>
                         </Box>
                       }
@@ -342,32 +349,32 @@ const ShareCollectionDialog: React.FC<ShareCollectionDialogProps> = ({
           <Box sx={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
             <TextField
               fullWidth
-              label='Collection Name *'
+              label='Name der Sammlung *'
               value={collectionName}
               onChange={e => setCollectionName(e.target.value)}
-              placeholder='e.g., Lead Management Suite, Report Generation Tools'
-              helperText='A descriptive name for your command collection'
+              placeholder='z. B. Lead-Management-Suite, Tools zur Berichterstellung'
+              helperText='Ein aussagekräftiger Name für Ihre Befehlssammlung'
               required
             />
 
             <TextField
               fullWidth
-              label='Collection Description *'
+              label='Beschreibung der Sammlung *'
               value={description}
               onChange={e => setDescription(e.target.value)}
               multiline
               rows={3}
-              placeholder='Describe what this collection accomplishes and what business scenario it addresses...'
-              helperText='Explain the overall purpose, workflow, and benefits (minimum 50 characters)'
+              placeholder='Beschreiben Sie, was diese Sammlung leistet und welches Geschäftsszenario sie abdeckt …'
+              helperText='Erläutern Sie Zweck, Ablauf und Nutzen (mindestens 50 Zeichen)'
               required
             />
 
             <FormControl fullWidth required>
-              <InputLabel>Primary Category *</InputLabel>
+              <InputLabel>Hauptkategorie *</InputLabel>
               <Select
                 value={category}
                 onChange={e => setCategory(e.target.value)}
-                label='Primary Category *'
+                label='Hauptkategorie *'
               >
                 {categories.map(cat => (
                   <MenuItem key={cat} value={cat}>
@@ -375,16 +382,16 @@ const ShareCollectionDialog: React.FC<ShareCollectionDialogProps> = ({
                   </MenuItem>
                 ))}
               </Select>
-              <FormHelperText>Which category best fits this collection?</FormHelperText>
+              <FormHelperText>Welche Kategorie passt am besten zu dieser Sammlung?</FormHelperText>
             </FormControl>
 
             <TextField
               fullWidth
-              label='Author Name *'
+              label='Name des Autors *'
               value={author}
               onChange={e => setAuthor(e.target.value)}
-              placeholder='Your name or organization'
-              helperText='How would you like to be credited?'
+              placeholder='Ihr Name oder Ihre Organisation'
+              helperText='Wie möchten Sie genannt werden?'
               required
             />
 
@@ -408,18 +415,18 @@ const ShareCollectionDialog: React.FC<ShareCollectionDialogProps> = ({
                 <TextField
                   {...params}
                   label='Tags'
-                  placeholder='e.g., workflow, automation, reporting'
-                  helperText='Add relevant tags separated by commas to help others find your collection'
+                  placeholder='z. B. workflow, automation, reporting'
+                  helperText='Fügen Sie passende, durch Kommas getrennte Tags hinzu, damit andere Ihre Sammlung finden'
                 />
               )}
             />
 
             <FormControl fullWidth>
-              <InputLabel>Dynamics 365/Power Apps Version</InputLabel>
+              <InputLabel>Dynamics 365/Power Apps-Version</InputLabel>
               <Select
                 value={dynamicsVersion}
                 onChange={e => setDynamicsVersion(e.target.value)}
-                label='Dynamics 365/Power Apps Version'
+                label='Dynamics 365/Power Apps-Version'
               >
                 {dynamicsVersions.map(version => (
                   <MenuItem key={version} value={version}>
@@ -428,7 +435,7 @@ const ShareCollectionDialog: React.FC<ShareCollectionDialogProps> = ({
                 ))}
               </Select>
               <FormHelperText>
-                Which version(s) have you tested this collection with?
+                Mit welcher Version bzw. welchen Versionen haben Sie diese Sammlung getestet?
               </FormHelperText>
             </FormControl>
           </Box>
@@ -439,22 +446,22 @@ const ShareCollectionDialog: React.FC<ShareCollectionDialogProps> = ({
           <Box sx={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
             <Alert severity='info' icon={<SecurityIcon />}>
               <Typography variant='body2'>
-                Please review and confirm all safety and quality requirements before sharing your
-                collection.
+                Bitte prüfen und bestätigen Sie alle Sicherheits- und Qualitätsanforderungen, bevor
+                Sie Ihre Sammlung teilen.
               </Typography>
             </Alert>
 
             <TextField
               fullWidth
-              label='Contact Information (Optional)'
+              label='Kontaktinformationen (optional)'
               value={contactInfo}
               onChange={e => setContactInfo(e.target.value)}
-              placeholder='GitHub username (e.g., @yourusername) or email'
-              helperText='Optional: For follow-up questions (will be visible publicly and auto-filled in GitHub issue)'
+              placeholder='GitHub-Benutzername (z. B. @ihrbenutzername) oder E-Mail'
+              helperText='Optional: Für Rückfragen (öffentlich sichtbar und automatisch im GitHub Issue eingetragen)'
             />
 
             <Typography variant='subtitle1' sx={{ mt: 2, mb: 1 }}>
-              Safety & Quality Checklist
+              Checkliste für Sicherheit & Qualität
             </Typography>
 
             <FormGroup>
@@ -467,7 +474,7 @@ const ShareCollectionDialog: React.FC<ShareCollectionDialogProps> = ({
                     }
                   />
                 }
-                label='All commands have been tested and work correctly together'
+                label='Alle Befehle wurden getestet und funktionieren korrekt zusammen'
                 required
               />
               <FormControlLabel
@@ -479,7 +486,7 @@ const ShareCollectionDialog: React.FC<ShareCollectionDialogProps> = ({
                     }
                   />
                 }
-                label='No commands contain sensitive data (URLs, passwords, personal info)'
+                label='Kein Befehl enthält sensible Daten (URLs, Passwörter, persönliche Informationen)'
                 required
               />
               <FormControlLabel
@@ -491,7 +498,7 @@ const ShareCollectionDialog: React.FC<ShareCollectionDialogProps> = ({
                     }
                   />
                 }
-                label='All code follows JavaScript best practices with helpful comments'
+                label='Der gesamte Code folgt JavaScript-Best-Practices und enthält hilfreiche Kommentare'
                 required
               />
               <FormControlLabel
@@ -503,7 +510,7 @@ const ShareCollectionDialog: React.FC<ShareCollectionDialogProps> = ({
                     }
                   />
                 }
-                label='Destructive operations have appropriate user confirmations'
+                label='Destruktive Vorgänge erfordern eine passende Bestätigung durch den Benutzer'
                 required
               />
               <FormControlLabel
@@ -515,7 +522,7 @@ const ShareCollectionDialog: React.FC<ShareCollectionDialogProps> = ({
                     }
                   />
                 }
-                label='I understand this will be shared publicly under the MIT license'
+                label='Mir ist bewusst, dass dies öffentlich unter der MIT-Lizenz geteilt wird'
                 required
               />
             </FormGroup>
@@ -527,9 +534,9 @@ const ShareCollectionDialog: React.FC<ShareCollectionDialogProps> = ({
           <Box sx={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
             <Alert severity='info' sx={{ mb: 2 }}>
               <Typography variant='body2'>
-                Your collection will be shared to the Level Up Community repository as a GitHub
-                Issue. The community can then review, test, and include it in the official
-                collection.
+                Ihre Sammlung wird als GitHub Issue im Repository der Level Up Community geteilt.
+                Die Community kann sie anschließend prüfen, testen und in die offizielle Sammlung
+                aufnehmen.
               </Typography>
             </Alert>
 
@@ -537,7 +544,7 @@ const ShareCollectionDialog: React.FC<ShareCollectionDialogProps> = ({
               <CardContent>
                 <Typography variant='h6' gutterBottom>
                   <CollectionIcon sx={{ mr: 1, verticalAlign: 'middle' }} />
-                  Collection Preview
+                  Vorschau der Sammlung
                 </Typography>
 
                 <Box sx={{ display: 'flex', flexDirection: 'column', gap: 1, mb: 2 }}>
@@ -545,21 +552,21 @@ const ShareCollectionDialog: React.FC<ShareCollectionDialogProps> = ({
                     <strong>Name:</strong> {collectionName}
                   </Typography>
                   <Typography variant='body2'>
-                    <strong>Category:</strong> {category}
+                    <strong>Kategorie:</strong> {category}
                   </Typography>
                   <Typography variant='body2'>
-                    <strong>Author:</strong> {author}
+                    <strong>Autor:</strong> {author}
                   </Typography>
                   <Typography variant='body2'>
-                    <strong>Dynamics Version:</strong> {dynamicsVersion}
+                    <strong>Dynamics-Version:</strong> {dynamicsVersion}
                   </Typography>
                   <Typography variant='body2'>
-                    <strong>Commands:</strong> {selectedCommands.size} selected
+                    <strong>Befehle:</strong> {selectedCommands.size} ausgewählt
                   </Typography>
                 </Box>
 
                 <Typography variant='body2' paragraph>
-                  <strong>Description:</strong> {description}
+                  <strong>Beschreibung:</strong> {description}
                 </Typography>
 
                 {tags.length > 0 && (
@@ -578,7 +585,7 @@ const ShareCollectionDialog: React.FC<ShareCollectionDialogProps> = ({
             </Card>
 
             <Typography variant='subtitle2' mb={1}>
-              Included Commands:
+              Enthaltene Befehle:
             </Typography>
             <List dense>
               {commands
@@ -590,7 +597,7 @@ const ShareCollectionDialog: React.FC<ShareCollectionDialogProps> = ({
                     </ListItemIcon>
                     <ListItemText
                       primary={command.name}
-                      secondary={command.description || 'No description'}
+                      secondary={command.description || 'Keine Beschreibung'}
                     />
                   </ListItem>
                 ))}
@@ -610,11 +617,12 @@ const ShareCollectionDialog: React.FC<ShareCollectionDialogProps> = ({
         <DialogContent sx={{ textAlign: 'center', py: 4 }}>
           <SuccessIcon sx={{ fontSize: 64, color: 'success.main', mb: 2 }} />
           <Typography variant='h5' gutterBottom>
-            GitHub Issue Form Opened!
+            GitHub-Issue-Formular geöffnet!
           </Typography>
           <Typography variant='body1' color='text.secondary' paragraph>
-            A new browser tab has opened with a pre-filled GitHub Issue form. Review the content and
-            submit the issue to share your collection with the community.
+            In einem neuen Browser-Tab wurde ein vorausgefülltes GitHub-Issue-Formular geöffnet.
+            Prüfen Sie den Inhalt und senden Sie das Issue ab, um Ihre Sammlung mit der Community zu
+            teilen.
           </Typography>
           <Button
             variant='outlined'
@@ -624,11 +632,11 @@ const ShareCollectionDialog: React.FC<ShareCollectionDialogProps> = ({
             rel='noopener noreferrer'
             sx={{ mb: 2 }}
           >
-            Open GitHub Issue Form
+            GitHub-Issue-Formular öffnen
           </Button>
           <Box>
             <Button onClick={handleClose} variant='contained'>
-              Close
+              Schließen
             </Button>
           </Box>
         </DialogContent>
@@ -649,7 +657,7 @@ const ShareCollectionDialog: React.FC<ShareCollectionDialogProps> = ({
       <DialogTitle>
         <Box display='flex' alignItems='center' gap={1}>
           <ShareIcon />
-          Share Command Collection
+          Befehlssammlung teilen
         </Box>
       </DialogTitle>
 
@@ -663,12 +671,12 @@ const ShareCollectionDialog: React.FC<ShareCollectionDialogProps> = ({
                 <Box sx={{ mt: 2, display: 'flex', gap: 1 }}>
                   {index > 0 && (
                     <Button onClick={handleBack} variant='outlined'>
-                      Back
+                      Zurück
                     </Button>
                   )}
                   {index < steps.length - 1 ? (
                     <Button onClick={handleNext} variant='contained'>
-                      Next
+                      Weiter
                     </Button>
                   ) : (
                     <Button
@@ -677,7 +685,7 @@ const ShareCollectionDialog: React.FC<ShareCollectionDialogProps> = ({
                       disabled={isSharing || selectedCommands.size === 0}
                       startIcon={isSharing ? <CircularProgress size={20} /> : <SendIcon />}
                     >
-                      {isSharing ? 'Opening GitHub...' : 'Open GitHub Issue Form'}
+                      {isSharing ? 'GitHub wird geöffnet …' : 'GitHub-Issue-Formular öffnen'}
                     </Button>
                   )}
                 </Box>
@@ -697,7 +705,7 @@ const ShareCollectionDialog: React.FC<ShareCollectionDialogProps> = ({
 
       <DialogActions>
         <Button onClick={handleClose} disabled={isSharing}>
-          Cancel
+          Abbrechen
         </Button>
       </DialogActions>
     </Dialog>

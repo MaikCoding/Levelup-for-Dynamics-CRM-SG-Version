@@ -73,7 +73,7 @@ const FavoritesComponent: React.FC<FavoritesProps> = ({
                 userSelect: 'none',
               }}
             >
-              Favorites
+              Favoriten
             </Typography>
             <Chip
               label={favoriteButtons.length}

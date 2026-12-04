@@ -20,7 +20,7 @@ export class CustomCommandsExecutor {
 
       // Basic validation
       if (!command || !command.code || !command.code.trim()) {
-        throw new Error('Command code is empty or invalid');
+        throw new Error('Befehlscode ist leer oder ungültig');
       }
 
       // Execute the command directly in page context
@@ -36,12 +36,12 @@ export class CustomCommandsExecutor {
 
       return {
         success: true,
-        result: 'Command executed successfully',
+        result: 'Befehl erfolgreich ausgeführt',
         executionTime,
       };
     } catch (error) {
       const executionTime = Date.now() - startTime;
-      const errorMessage = error instanceof Error ? error.message : 'Unknown execution error';
+      const errorMessage = error instanceof Error ? error.message : 'Unbekannter Ausführungsfehler';
 
       console.error(`[Level Up] Command "${command.name}" failed:`, error);
 
@@ -61,14 +61,14 @@ export class CustomCommandsExecutor {
 
     // Check if command exists and has code
     if (!command || !command.code) {
-      errors.push('Command or code is missing');
+      errors.push('Befehl oder Code fehlt');
     }
 
     // Check line count
     if (command.code) {
       const lineCount = command.code.split('\n').length;
       if (lineCount > 50) {
-        errors.push(`Command exceeds maximum of 50 lines (has ${lineCount} lines)`);
+        errors.push(`Befehl überschreitet das Maximum von 50 Zeilen (${lineCount} Zeilen)`);
       }
     }
 
@@ -76,7 +76,7 @@ export class CustomCommandsExecutor {
     try {
       new Function(command.code);
     } catch (syntaxError) {
-      errors.push(`Syntax error: ${(syntaxError as Error).message}`);
+      errors.push(`Syntaxfehler: ${(syntaxError as Error).message}`);
     }
 
     // Check for dangerous patterns
@@ -94,7 +94,7 @@ export class CustomCommandsExecutor {
 
     dangerousPatterns.forEach(pattern => {
       if (pattern.test(command.code)) {
-        errors.push(`Potentially unsafe pattern detected: ${pattern.source}`);
+        errors.push(`Potenziell unsicheres Muster erkannt: ${pattern.source}`);
       }
     });
 
@@ -161,7 +161,7 @@ export class CustomCommandsExecutor {
     return new Promise((resolve, reject) => {
       // Set up timeout
       const timeoutId = setTimeout(() => {
-        reject(new Error(`Command execution timed out after ${timeout}ms`));
+        reject(new Error(`Zeitüberschreitung bei der Befehlsausführung nach ${timeout} ms`));
       }, timeout);
 
       try {
@@ -174,7 +174,7 @@ export class CustomCommandsExecutor {
             ${code}
             // User code ends here
           } catch (error) {
-            throw new Error('Runtime error: ' + error.message);
+            throw new Error('Laufzeitfehler: ' + error.message);
           }
           `
         );
@@ -228,7 +228,7 @@ export class CustomCommandsExecutor {
     } catch (error) {
       // If JSON.stringify fails, return a safe representation
       return {
-        _error: 'Result could not be serialized',
+        _error: 'Ergebnis konnte nicht serialisiert werden',
         _type: typeof result,
         _toString: String(result).substring(0, 1000),
       };
@@ -327,7 +327,7 @@ export class CustomCommandsExecutor {
     } catch (error) {
       return {
         isValid: false,
-        error: error instanceof Error ? error.message : 'Unknown syntax error',
+        error: error instanceof Error ? error.message : 'Unbekannter Syntaxfehler',
       };
     }
   }

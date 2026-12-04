@@ -81,7 +81,7 @@ export class UIFramework {
       title: config.title,
       tables: [
         {
-          title: 'Content',
+          title: 'Inhalt',
           headers: ['Information'],
           rows: [[config.content]],
         },

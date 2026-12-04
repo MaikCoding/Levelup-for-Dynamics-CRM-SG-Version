@@ -76,10 +76,10 @@ const GitHubIntegrationSettings: React.FC<GitHubIntegrationSettingsProps> = ({ o
 
       // Update the service configuration
       githubApiService.configure(config);
-      onToast('GitHub configuration saved successfully', 'success');
+      onToast('GitHub-Konfiguration erfolgreich gespeichert', 'success');
     } catch (error) {
       console.error('Failed to save GitHub configuration:', error);
-      onToast('Failed to save configuration', 'error');
+      onToast('Konfiguration konnte nicht gespeichert werden', 'error');
     }
   };
 
@@ -104,7 +104,7 @@ const GitHubIntegrationSettings: React.FC<GitHubIntegrationSettingsProps> = ({ o
           repoInfo: repoResult.success ? repoResult.data : null,
         });
 
-        onToast('GitHub connection successful!', 'success');
+        onToast('GitHub-Verbindung erfolgreich!', 'success');
       } else {
         setConnectionStatus({
           tested: true,
@@ -112,16 +112,16 @@ const GitHubIntegrationSettings: React.FC<GitHubIntegrationSettingsProps> = ({ o
           error: connectionResult.error,
         });
 
-        onToast(`Connection failed: ${connectionResult.error}`, 'error');
+        onToast(`Verbindung fehlgeschlagen: ${connectionResult.error}`, 'error');
       }
     } catch (error) {
       setConnectionStatus({
         tested: true,
         success: false,
-        error: error instanceof Error ? error.message : 'Unknown error',
+        error: error instanceof Error ? error.message : 'Unbekannter Fehler',
       });
 
-      onToast('Connection test failed', 'error');
+      onToast('Verbindungstest fehlgeschlagen', 'error');
     } finally {
       setTesting(false);
     }
@@ -142,34 +142,35 @@ const GitHubIntegrationSettings: React.FC<GitHubIntegrationSettingsProps> = ({ o
       <CardContent>
         <Box display='flex' alignItems='center' mb={2}>
           <GitHubIcon sx={{ mr: 1 }} />
-          <Typography variant='h6'>GitHub Integration</Typography>
+          <Typography variant='h6'>GitHub-Integration</Typography>
         </Box>
 
         <Alert severity='info' sx={{ mb: 2 }}>
           <Typography variant='body2'>
-            Configure GitHub integration to share your custom commands with the Level Up community.
-            Commands are shared by opening a pre-filled GitHub Issue form in your browser - no
-            authentication required!
+            Konfigurieren Sie die GitHub-Integration, um Ihre eigenen Befehle mit der Level Up
+            Community zu teilen. Befehle werden geteilt, indem ein vorausgefülltes
+            GitHub-Issue-Formular in Ihrem Browser geöffnet wird – keine Authentifizierung
+            erforderlich!
           </Typography>
         </Alert>
 
         <Box sx={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
           <TextField
-            label='Repository Owner'
+            label='Repository-Besitzer'
             value={config.owner}
             onChange={e => handleConfigChange('owner', e.target.value)}
-            placeholder='yourusername'
-            helperText='GitHub username or organization name'
+            placeholder='ihrbenutzername'
+            helperText='GitHub-Benutzername oder Organisationsname'
             size='small'
             required
           />
 
           <TextField
-            label='Repository Name'
+            label='Repository-Name'
             value={config.repo}
             onChange={e => handleConfigChange('repo', e.target.value)}
             placeholder='level-up-community-commands'
-            helperText='Name of the community commands repository'
+            helperText='Name des Repositorys mit den Community-Befehlen'
             size='small'
             required
           />
@@ -178,7 +179,7 @@ const GitHubIntegrationSettings: React.FC<GitHubIntegrationSettingsProps> = ({ o
             control={
               <Switch checked={showAdvanced} onChange={e => setShowAdvanced(e.target.checked)} />
             }
-            label='Show advanced options'
+            label='Erweiterte Optionen anzeigen'
           />
 
           {showAdvanced && (
@@ -186,9 +187,9 @@ const GitHubIntegrationSettings: React.FC<GitHubIntegrationSettingsProps> = ({ o
               <Divider />
               <Alert severity='info' sx={{ mt: 1 }}>
                 <Typography variant='body2'>
-                  <strong>No Authentication Required:</strong> Commands are shared by opening a
-                  pre-filled GitHub Issue form in your browser. No Personal Access Tokens or
-                  authentication needed!
+                  <strong>Keine Authentifizierung erforderlich:</strong> Befehle werden geteilt,
+                  indem ein vorausgefülltes GitHub-Issue-Formular in Ihrem Browser geöffnet wird.
+                  Weder Personal Access Tokens noch Authentifizierung nötig!
                 </Typography>
               </Alert>
             </>
@@ -204,7 +205,7 @@ const GitHubIntegrationSettings: React.FC<GitHubIntegrationSettingsProps> = ({ o
             disabled={!isConfigValid}
             size='small'
           >
-            Save Configuration
+            Konfiguration speichern
           </Button>
 
           <Button
@@ -214,13 +215,13 @@ const GitHubIntegrationSettings: React.FC<GitHubIntegrationSettingsProps> = ({ o
             startIcon={testing ? <CircularProgress size={16} /> : <RefreshIcon />}
             size='small'
           >
-            {testing ? 'Testing...' : 'Test Connection'}
+            {testing ? 'Wird getestet …' : 'Verbindung testen'}
           </Button>
 
           {connectionStatus.tested && (
             <Chip
               icon={connectionStatus.success ? <CheckIcon /> : <ErrorIcon />}
-              label={connectionStatus.success ? 'Connected' : 'Failed'}
+              label={connectionStatus.success ? 'Verbunden' : 'Fehlgeschlagen'}
               color={connectionStatus.success ? 'success' : 'error'}
               size='small'
             />
@@ -230,7 +231,7 @@ const GitHubIntegrationSettings: React.FC<GitHubIntegrationSettingsProps> = ({ o
         {connectionStatus.tested && !connectionStatus.success && connectionStatus.error && (
           <Alert severity='error' sx={{ mt: 2 }}>
             <Typography variant='body2'>
-              <strong>Connection Error:</strong> {connectionStatus.error}
+              <strong>Verbindungsfehler:</strong> {connectionStatus.error}
             </Typography>
           </Alert>
         )}
@@ -239,18 +240,20 @@ const GitHubIntegrationSettings: React.FC<GitHubIntegrationSettingsProps> = ({ o
           <Alert severity='success' sx={{ mt: 2 }}>
             <Box>
               <Typography variant='body2' gutterBottom>
-                <strong>Repository Information:</strong>
+                <strong>Repository-Informationen:</strong>
               </Typography>
               <Box
                 sx={{ display: 'flex', flexDirection: 'column', gap: 0.5, fontSize: '0.875rem' }}
               >
                 <Box>Name: {connectionStatus.repoInfo.name}</Box>
-                <Box>Description: {connectionStatus.repoInfo.description || 'No description'}</Box>
+                <Box>
+                  Beschreibung: {connectionStatus.repoInfo.description || 'Keine Beschreibung'}
+                </Box>
                 <Box>
                   Stars: {connectionStatus.repoInfo.stars} | Forks:{' '}
                   {connectionStatus.repoInfo.forks}
                 </Box>
-                <Box>Open Issues: {connectionStatus.repoInfo.openIssues}</Box>
+                <Box>Offene Issues: {connectionStatus.repoInfo.openIssues}</Box>
                 <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.5, mt: 1 }}>
                   <Link
                     href={connectionStatus.repoInfo.url}
@@ -258,7 +261,7 @@ const GitHubIntegrationSettings: React.FC<GitHubIntegrationSettingsProps> = ({ o
                     rel='noopener noreferrer'
                     sx={{ display: 'flex', alignItems: 'center', gap: 0.5 }}
                   >
-                    View Repository
+                    Repository anzeigen
                     <LaunchIcon fontSize='small' />
                   </Link>
                 </Box>
@@ -272,17 +275,20 @@ const GitHubIntegrationSettings: React.FC<GitHubIntegrationSettingsProps> = ({ o
         <Box>
           <Typography variant='body2' color='text.secondary' gutterBottom>
             <InfoIcon sx={{ fontSize: 16, mr: 0.5, verticalAlign: 'middle' }} />
-            How it works:
+            So funktioniert es:
           </Typography>
           <Typography variant='body2' color='text.secondary' component='div'>
             <ul style={{ margin: 0, paddingLeft: '1.5rem' }}>
-              <li>Click "Share Command" to open a pre-filled GitHub Issue form in your browser</li>
               <li>
-                Review the generated content and submit the issue (GitHub account required for
-                submission)
+                Klicken Sie auf „Sammlung teilen“, um ein vorausgefülltes GitHub-Issue-Formular in
+                Ihrem Browser zu öffnen
               </li>
-              <li>Community members can review, test, and provide feedback on your command</li>
-              <li>Approved commands are added to the official collection for everyone to use</li>
+              <li>
+                Prüfen Sie den generierten Inhalt und senden Sie das Issue ab (GitHub-Konto
+                erforderlich)
+              </li>
+              <li>Community-Mitglieder können Ihren Befehl prüfen, testen und Feedback geben</li>
+              <li>Freigegebene Befehle werden für alle in die offizielle Sammlung aufgenommen</li>
             </ul>
           </Typography>
         </Box>

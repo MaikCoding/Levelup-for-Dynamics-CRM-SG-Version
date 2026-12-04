@@ -131,24 +131,24 @@ export class ImpersonationService {
     user: ImpersonationUser
   ): Promise<void> {
     if (!user.azureactivedirectoryobjectid) {
-      throw new Error('User does not have an Azure AD Object ID');
+      throw new Error('Der Benutzer hat keine Azure AD-Objekt-ID');
     }
 
     if (!tabId) {
-      throw new Error('No tab id provided to start impersonation');
+      throw new Error('Keine Tab-ID zum Starten der Impersonation angegeben');
     }
 
     // Validate & parse URL safely (avoid crashes on chrome://, edge://, about:blank, undefined)
     let hostname: string;
     try {
       if (!tabUrl || !/^https?:\/\//i.test(tabUrl)) {
-        throw new Error('Impersonation only supported on Dynamics https pages');
+        throw new Error('Impersonation wird nur auf Dynamics-HTTPS-Seiten unterstützt');
       }
       const urlObj = new URL(tabUrl);
       hostname = urlObj.hostname;
     } catch (e) {
       console.warn('[ImpersonationService] Invalid tabUrl for impersonation:', tabUrl, e);
-      throw new Error('Cannot start impersonation on this tab');
+      throw new Error('Impersonation kann in diesem Tab nicht gestartet werden');
     }
 
     // Stop any existing impersonation for this tab
@@ -174,7 +174,7 @@ export class ImpersonationService {
     // Set extension action badge (initials) for this tab
     try {
       const initials = this.computeInitials(user.fullname || '');
-      await this.setActionBadgeForTab(tabId, initials, `Impersonating ${user.fullname}`);
+      await this.setActionBadgeForTab(tabId, initials, `Impersonation als ${user.fullname}`);
     } catch (e) {
       // ignore badge set errors
     }
@@ -198,7 +198,7 @@ export class ImpersonationService {
     if (!targetTabId) {
       const [currentTab] = await chrome.tabs.query({ active: true, currentWindow: true });
       if (!currentTab?.id) {
-        throw new Error('No active tab found');
+        throw new Error('Kein aktiver Tab gefunden');
       }
       targetTabId = currentTab.id;
     }

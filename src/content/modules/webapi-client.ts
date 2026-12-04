@@ -64,7 +64,7 @@ export class WebApiClient {
       await this.initializeDynamicsWebApi();
     }
     if (!this.initialized) {
-      throw new Error('WebAPI client is not initialized');
+      throw new Error('Web API-Client ist nicht initialisiert');
     }
   }
 
@@ -102,7 +102,7 @@ export class WebApiClient {
     console.log('🔍 [WebApiClient] searchUsersWithDwa called with query:', query);
 
     if (!this.dwa) {
-      throw new Error('DynamicsWebApi not initialized');
+      throw new Error('DynamicsWebApi ist nicht initialisiert');
     }
 
     const escapedQuery = query.replace(/'/g, "''");
@@ -153,12 +153,12 @@ export class WebApiClient {
 
       let totalResultsMessage: string | undefined;
       if (displayedUsers.length === 0) {
-        totalResultsMessage = 'No users found matching your search criteria.';
+        totalResultsMessage = 'Keine Benutzer zu den Suchkriterien gefunden.';
       } else if (hasMoreResults) {
         if (totalCount !== null && totalCount > displayLimit) {
-          totalResultsMessage = `Showing first ${displayLimit} of ${totalCount} total users. Refine your search for more specific results.`;
+          totalResultsMessage = `Die ersten ${displayLimit} von insgesamt ${totalCount} Benutzern werden angezeigt. Suche für genauere Ergebnisse verfeinern.`;
         } else {
-          totalResultsMessage = `Showing first ${displayLimit} users. There may be more results. Refine your search for more specific results.`;
+          totalResultsMessage = `Die ersten ${displayLimit} Benutzer werden angezeigt. Möglicherweise gibt es weitere Ergebnisse. Suche für genauere Ergebnisse verfeinern.`;
         }
       } else {
         // Don't show a message when all results are displayed
@@ -258,12 +258,12 @@ export class WebApiClient {
 
     let totalResultsMessage: string | undefined;
     if (displayedUsers.length === 0) {
-      totalResultsMessage = 'No users found matching your search criteria.';
+      totalResultsMessage = 'Keine Benutzer zu den Suchkriterien gefunden.';
     } else if (hasMoreResults) {
       if (totalCount !== null && totalCount > displayLimit) {
-        totalResultsMessage = `Showing first ${displayLimit} of ${totalCount} matching users. Refine your search for more specific results.`;
+        totalResultsMessage = `Die ersten ${displayLimit} von ${totalCount} passenden Benutzern werden angezeigt. Suche für genauere Ergebnisse verfeinern.`;
       } else {
-        totalResultsMessage = `Showing first ${displayLimit} users. There may be more results. Refine your search for more specific results.`;
+        totalResultsMessage = `Die ersten ${displayLimit} Benutzer werden angezeigt. Möglicherweise gibt es weitere Ergebnisse. Suche für genauere Ergebnisse verfeinern.`;
       }
     } else {
       // Don't show a message when all results are displayed

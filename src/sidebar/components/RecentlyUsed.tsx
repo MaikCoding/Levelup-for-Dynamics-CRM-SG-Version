@@ -195,7 +195,7 @@ const RecentlyUsedComponent: React.FC<RecentlyUsedProps> = ({
                 userSelect: 'none',
               }}
             >
-              Recently Used
+              Zuletzt verwendet
             </Typography>
             <Chip
               label={recentButtons.length}
@@ -212,7 +212,7 @@ const RecentlyUsedComponent: React.FC<RecentlyUsedProps> = ({
               }}
             />
             {recentButtons.length > 0 && (
-              <Tooltip title='Clear recent actions' placement='top'>
+              <Tooltip title='Zuletzt verwendete Aktionen löschen' placement='top'>
                 <IconButton
                   size='small'
                   onClick={e => {
@@ -257,13 +257,13 @@ const RecentlyUsedComponent: React.FC<RecentlyUsedProps> = ({
 
                 let timeLabel;
                 if (daysAgo > 0) {
-                  timeLabel = `${daysAgo}d ago`;
+                  timeLabel = `vor ${daysAgo} T.`;
                 } else if (hoursAgo > 0) {
-                  timeLabel = `${hoursAgo}h ago`;
+                  timeLabel = `vor ${hoursAgo} Std.`;
                 } else if (minutesAgo > 0) {
-                  timeLabel = `${minutesAgo}m ago`;
+                  timeLabel = `vor ${minutesAgo} Min.`;
                 } else {
-                  timeLabel = 'Just now';
+                  timeLabel = 'Gerade eben';
                 }
 
                 return (

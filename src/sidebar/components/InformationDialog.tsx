@@ -95,10 +95,10 @@ const InformationDialog: React.FC<InformationDialogProps> = ({ open, onClose }) 
     const hours = Math.floor(diff / (1000 * 60 * 60));
     const days = Math.floor(diff / (1000 * 60 * 60 * 24));
 
-    if (days > 0) return `${days}d ago`;
-    if (hours > 0) return `${hours}h ago`;
-    if (minutes > 0) return `${minutes}m ago`;
-    return 'just now';
+    if (days > 0) return `vor ${days} T.`;
+    if (hours > 0) return `vor ${hours} Std.`;
+    if (minutes > 0) return `vor ${minutes} Min.`;
+    return 'gerade eben';
   };
 
   // Load stats from localStorage
@@ -234,7 +234,7 @@ const InformationDialog: React.FC<InformationDialogProps> = ({ open, onClose }) 
         <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
           <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
             <InfoIcon color='primary' />
-            <Typography variant='h6'>About</Typography>
+            <Typography variant='h6'>Info</Typography>
           </Box>
           <IconButton
             onClick={onClose}
@@ -252,10 +252,10 @@ const InformationDialog: React.FC<InformationDialogProps> = ({ open, onClose }) 
       </DialogTitle>
 
       <Box sx={{ borderBottom: 1, borderColor: 'divider' }}>
-        <Tabs value={tabValue} onChange={handleTabChange} aria-label='information tabs'>
-          <Tab label='Release Notes' />
-          <Tab label='About' />
-          <Tab label='Stats for Nerds' />
+        <Tabs value={tabValue} onChange={handleTabChange} aria-label='Informations-Registerkarten'>
+          <Tab label='Versionshinweise' />
+          <Tab label='Info' />
+          <Tab label='Statistiken für Nerds' />
         </Tabs>
       </Box>
 
@@ -266,7 +266,7 @@ const InformationDialog: React.FC<InformationDialogProps> = ({ open, onClose }) 
               {releaseNotesData.title}
             </Typography>
             <Typography variant='body2' color='text.secondary' sx={{ mb: 3 }}>
-              Built:{' '}
+              Erstellt:{' '}
               {new Date(releaseNotesData.builtDate).toLocaleDateString(undefined, {
                 year: 'numeric',
                 month: 'long',
@@ -297,7 +297,7 @@ const InformationDialog: React.FC<InformationDialogProps> = ({ open, onClose }) 
           <Box sx={{ px: 3 }}>
             <Box sx={{ textAlign: 'center', py: 3 }}>
               <Typography variant='h5' sx={{ fontWeight: 'bold', mb: 1.5 }}>
-                SIEVERS UP for Dynamics 365
+                SIEVERS UP für Dynamics 365
               </Typography>
               <Chip
                 label={`v${releaseNotesData.version}`}
@@ -306,7 +306,7 @@ const InformationDialog: React.FC<InformationDialogProps> = ({ open, onClose }) 
               />
 
               <Typography variant='body1' sx={{ mb: 1.5, fontWeight: 400 }}>
-                Made with 💗 by Natraj
+                Mit 💗 erstellt von Natraj
               </Typography>
 
               <Box
@@ -319,14 +319,14 @@ const InformationDialog: React.FC<InformationDialogProps> = ({ open, onClose }) 
                 }}
               >
                 <Chip
-                  label='🇮🇳 India'
+                  label='🇮🇳 Indien'
                   variant='outlined'
                   size='small'
                   sx={{ fontSize: '0.75rem' }}
                 />
                 <Typography variant='body1'>🤝</Typography>
                 <Chip
-                  label='🇦🇺 Australia'
+                  label='🇦🇺 Australien'
                   variant='outlined'
                   size='small'
                   sx={{ fontSize: '0.75rem' }}
@@ -340,11 +340,11 @@ const InformationDialog: React.FC<InformationDialogProps> = ({ open, onClose }) 
                 rel='noopener noreferrer'
                 sx={{ textTransform: 'none', fontSize: '0.9rem', mb: 1.5 }}
               >
-                My GitHub
+                Mein GitHub
               </Button>
 
               <Typography variant='body1' sx={{ color: 'text.secondary', fontStyle: 'italic' }}>
-                Thank you for using SIEVERS UP!
+                Danke für die Nutzung von SIEVERS UP!
               </Typography>
             </Box>
           </Box>
@@ -358,13 +358,13 @@ const InformationDialog: React.FC<InformationDialogProps> = ({ open, onClose }) 
                 sx={{ mb: 1, display: 'flex', alignItems: 'center', gap: 1 }}
               >
                 <CodeIcon color='primary' />
-                Action Statistics
+                Aktionsstatistiken
               </Typography>
               <Alert severity='info' sx={{ mb: 2 }}>
                 <Typography variant='body2'>
                   <SecurityIcon sx={{ fontSize: '1rem', mr: 0.5, verticalAlign: 'middle' }} />
-                  All statistics are stored locally on your device and are never transmitted or
-                  shared.
+                  Alle Statistiken werden ausschließlich lokal auf dem Gerät gespeichert und nie
+                  übertragen oder geteilt.
                 </Typography>
               </Alert>
             </Box>
@@ -392,7 +392,7 @@ const InformationDialog: React.FC<InformationDialogProps> = ({ open, onClose }) 
                           {stats.totalUsage}
                         </Typography>
                         <Typography variant='caption' sx={{ fontSize: '0.7rem', opacity: 0.9 }}>
-                          Total Actions
+                          Aktionen gesamt
                         </Typography>
                       </CardContent>
                     </Card>
@@ -416,7 +416,7 @@ const InformationDialog: React.FC<InformationDialogProps> = ({ open, onClose }) 
                           {stats.uniqueActions}
                         </Typography>
                         <Typography variant='caption' sx={{ fontSize: '0.7rem', opacity: 0.9 }}>
-                          Unique Actions
+                          Verschiedene Aktionen
                         </Typography>
                       </CardContent>
                     </Card>
@@ -440,7 +440,7 @@ const InformationDialog: React.FC<InformationDialogProps> = ({ open, onClose }) 
                           {stats.avgUsagePerWeek}
                         </Typography>
                         <Typography variant='caption' sx={{ fontSize: '0.7rem', opacity: 0.9 }}>
-                          Avg/Week
+                          Ø/Woche
                         </Typography>
                       </CardContent>
                     </Card>
@@ -462,7 +462,7 @@ const InformationDialog: React.FC<InformationDialogProps> = ({ open, onClose }) 
                         }}
                       >
                         <TrendingUpIcon color='primary' fontSize='small' />
-                        Most Popular Actions
+                        Beliebteste Aktionen
                       </Typography>
                       <Box sx={{ display: 'flex', flexDirection: 'column', gap: 1 }}>
                         {stats.topActions.map((action: any, index: number) => (
@@ -545,7 +545,7 @@ const InformationDialog: React.FC<InformationDialogProps> = ({ open, onClose }) 
               </>
             ) : (
               <Box sx={{ textAlign: 'center', py: 4 }}>
-                <Typography color='text.secondary'>Loading statistics...</Typography>
+                <Typography color='text.secondary'>Statistiken werden geladen …</Typography>
               </Box>
             )}
           </Box>
@@ -554,7 +554,7 @@ const InformationDialog: React.FC<InformationDialogProps> = ({ open, onClose }) 
 
       <DialogActions sx={{ px: 3, py: 2 }}>
         <Button onClick={onClose} variant='contained' sx={{ minWidth: 100 }}>
-          Close
+          Schließen
         </Button>
       </DialogActions>
     </Dialog>

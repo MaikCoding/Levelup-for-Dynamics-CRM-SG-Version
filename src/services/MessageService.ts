@@ -73,9 +73,9 @@ export class MessageService {
         error: response?.error,
       });
 
-      return response || { success: false, error: 'No response received' };
+      return response || { success: false, error: 'Keine Antwort erhalten' };
     } catch (error) {
-      const errorMessage = error instanceof Error ? error.message : 'Unknown error';
+      const errorMessage = error instanceof Error ? error.message : 'Unbekannter Fehler';
       console.error(`❌ [MessageService] Error: ${action}`, { requestId, error: errorMessage });
 
       return {
@@ -93,7 +93,7 @@ export class MessageService {
     const response = await this.sendMessage(action, data);
 
     if (!response.success) {
-      throw new Error(response.error || 'Request failed');
+      throw new Error(response.error || 'Anfrage fehlgeschlagen');
     }
 
     return response.data as T;
@@ -123,9 +123,9 @@ export class MessageService {
             : 'N/A',
       });
 
-      return response || { success: false, error: 'No response received' };
+      return response || { success: false, error: 'Keine Antwort erhalten' };
     } catch (error) {
-      const errorMessage = error instanceof Error ? error.message : 'Unknown error';
+      const errorMessage = error instanceof Error ? error.message : 'Unbekannter Fehler';
       console.error('❌ [MessageService] Search users error:', errorMessage);
 
       return {
@@ -232,7 +232,10 @@ export class MessageService {
         } catch (e) {
           console.error('📨 [MessageService] Error processing queued message:', e);
           try {
-            item.sendResponse({ success: false, error: 'Background failed to process message' });
+            item.sendResponse({
+              success: false,
+              error: 'Nachricht konnte im Hintergrund nicht verarbeitet werden',
+            });
           } catch {}
         }
       }
@@ -255,7 +258,7 @@ export class MessageService {
         console.log('📨 [MessageService] No active tab found');
         sendResponse({
           success: false,
-          error: 'No active tab found',
+          error: 'Kein aktiver Tab gefunden',
         });
         return;
       }
@@ -271,7 +274,8 @@ export class MessageService {
           console.error('📨 [MessageService] Error getting entities:', chrome.runtime.lastError);
           sendResponse({
             success: false,
-            error: 'Could not communicate with page. Make sure you are on a Dynamics 365 page.',
+            error:
+              'Keine Kommunikation mit der Seite möglich. Stellen Sie sicher, dass Sie sich auf einer Dynamics 365-Seite befinden.',
           });
         } else {
           console.log(
@@ -281,7 +285,7 @@ export class MessageService {
           sendResponse(
             response || {
               success: false,
-              error: 'No response from content script',
+              error: 'Keine Antwort vom Content Script',
             }
           );
         }
@@ -290,7 +294,7 @@ export class MessageService {
       console.error('📨 [MessageService] Error in GET_ENTITY_METADATA_REQUEST handler:', error);
       sendResponse({
         success: false,
-        error: error instanceof Error ? error.message : 'Unknown error',
+        error: error instanceof Error ? error.message : 'Unbekannter Fehler',
       });
     }
   }
@@ -311,7 +315,7 @@ export class MessageService {
         console.log('📨 [MessageService] No active tab found');
         sendResponse({
           success: false,
-          error: 'No active tab found',
+          error: 'Kein aktiver Tab gefunden',
         });
         return;
       }
@@ -324,7 +328,8 @@ export class MessageService {
           console.error('📨 [MessageService] Error searching users:', chrome.runtime.lastError);
           sendResponse({
             success: false,
-            error: 'Could not communicate with page. Make sure you are on a Dynamics 365 page.',
+            error:
+              'Keine Kommunikation mit der Seite möglich. Stellen Sie sicher, dass Sie sich auf einer Dynamics 365-Seite befinden.',
           });
         } else {
           console.log(
@@ -334,7 +339,7 @@ export class MessageService {
           sendResponse(
             response || {
               success: false,
-              error: 'No response from content script',
+              error: 'Keine Antwort vom Content Script',
             }
           );
         }
@@ -343,7 +348,7 @@ export class MessageService {
       console.error('📨 [MessageService] Error in SEARCH_USERS_REQUEST handler:', error);
       sendResponse({
         success: false,
-        error: error instanceof Error ? error.message : 'Unknown error',
+        error: error instanceof Error ? error.message : 'Unbekannter Fehler',
       });
     }
   }
@@ -387,19 +392,19 @@ export class MessageService {
 
           sendResponse({
             success: false,
-            error: `No handler registered for action: ${message.action}`,
+            error: `Kein Handler für Aktion registriert: ${message.action}`,
             requestId: message.requestId,
           });
         }
       } else {
         sendResponse({
           success: false,
-          error: 'Invalid message format',
+          error: 'Ungültiges Nachrichtenformat',
           requestId: message.requestId,
         });
       }
     } catch (error) {
-      const errorMessage = error instanceof Error ? error.message : 'Unknown error';
+      const errorMessage = error instanceof Error ? error.message : 'Unbekannter Fehler';
       console.error(`❌ [MessageService] Handler error: ${message.action}`, {
         requestId: message.requestId,
         error: errorMessage,

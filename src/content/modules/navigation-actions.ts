@@ -66,7 +66,7 @@ export class NavigationActions {
   static openRecordById(data: { entityName: string; recordId: string }): string {
     const { entityName, recordId } = data;
     if (!entityName || !recordId) {
-      throw new Error('Entity name and record ID are required');
+      throw new Error('Tabellenname und Datensatz-ID sind erforderlich');
     }
 
     return DynamicsUtils.openPage(
@@ -75,7 +75,7 @@ export class NavigationActions {
         pageType: 'entityrecord',
         parameters: { id: recordId },
       },
-      `Record opened: ${entityName} (${recordId})`
+      `Datensatz geöffnet: ${entityName} (${recordId})`
     );
   }
 
@@ -85,7 +85,7 @@ export class NavigationActions {
   static createNewRecord(data: { entityName: string }): string {
     const { entityName } = data;
     if (!entityName) {
-      throw new Error('Entity name is required');
+      throw new Error('Tabellenname ist erforderlich');
     }
 
     return DynamicsUtils.openPage(
@@ -93,7 +93,7 @@ export class NavigationActions {
         entityName,
         pageType: 'entityrecord',
       },
-      `New ${entityName} record window opened`
+      `Fenster für neuen ${entityName}-Datensatz geöffnet`
     );
   }
 
@@ -103,7 +103,7 @@ export class NavigationActions {
   static openEntityList(data: { entityName: string }): string {
     const { entityName } = data;
     if (!entityName) {
-      throw new Error('Entity name is required');
+      throw new Error('Tabellenname ist erforderlich');
     }
 
     return DynamicsUtils.openPage(
@@ -111,7 +111,7 @@ export class NavigationActions {
         entityName,
         pageType: 'entitylist',
       },
-      `${entityName} list opened`
+      `Liste ${entityName} geöffnet`
     );
   }
 
@@ -124,7 +124,7 @@ export class NavigationActions {
       {
         url: `https://admin.powerplatform.microsoft.com/manage/environments/${orgSettings.organizationId}/${orgSettings.bapEnvironmentId}/users`,
       },
-      'Security area opened'
+      'Sicherheitsbereich geöffnet'
     );
   }
 
@@ -137,7 +137,7 @@ export class NavigationActions {
         entityName: 'asyncoperation',
         pageType: 'entitylist',
       },
-      'System jobs opened'
+      'Systemaufträge geöffnet'
     );
   }
 
@@ -149,7 +149,7 @@ export class NavigationActions {
       {
         url: `https://make.powerapps.com/environments/${Xrm.Utility.getGlobalContext().organizationSettings.bapEnvironmentId}/solutions`,
       },
-      'Solutions opened'
+      'Lösungen geöffnet'
     );
   }
 
@@ -162,7 +162,7 @@ export class NavigationActions {
         entityName: 'workflow',
         pageType: 'entitylist',
       },
-      'Processes opened'
+      'Prozesse geöffnet'
     );
   }
 
@@ -175,7 +175,7 @@ export class NavigationActions {
         entityName: 'mailbox',
         pageType: 'entitylist',
       },
-      'Mailboxes opened'
+      'Postfächer geöffnet'
     );
   }
 
@@ -183,7 +183,7 @@ export class NavigationActions {
    * Open main Dynamics 365 page
    */
   static openMain(): string {
-    return DynamicsUtils.openPage({}, 'Main page opened');
+    return DynamicsUtils.openPage({}, 'Startseite geöffnet');
   }
 
   /**
@@ -194,7 +194,7 @@ export class NavigationActions {
       {
         pageType: 'advancedfind',
       },
-      'Advanced Find opened'
+      'Erweiterte Suche geöffnet'
     );
   }
 
@@ -208,7 +208,7 @@ export class NavigationActions {
       {
         url: `${orgUrl}/nga/main.htm?org=${globalContext.organizationSettings.uniqueName}&server=${globalContext.getClientUrl()}`,
       },
-      'Mobile client opened'
+      'Mobiler Client geöffnet'
     );
   }
 
@@ -225,14 +225,14 @@ export class NavigationActions {
           {
             url: `https://admin.powerplatform.microsoft.com/environments/environment/${orgSettings.bapEnvironmentId}/hub`,
           },
-          'Power Platform Admin center opened for current environment'
+          'Power Platform Admin Center für aktuelle Umgebung geöffnet'
         );
       } else {
         return DynamicsUtils.openPage(
           {
             url: 'https://admin.powerplatform.microsoft.com',
           },
-          'Power Platform Admin center opened'
+          'Power Platform Admin Center geöffnet'
         );
       }
     } catch (error) {
@@ -240,7 +240,7 @@ export class NavigationActions {
         {
           url: 'https://admin.powerplatform.microsoft.com',
         },
-        'Power Platform Admin center opened'
+        'Power Platform Admin Center geöffnet'
       );
     }
   }
@@ -274,10 +274,10 @@ export class NavigationActions {
         });
       }
 
-      return 'Current page pinned to side panel';
+      return 'Aktuelle Seite an Seitenbereich angeheftet';
     } catch (error) {
       throw new Error(
-        `Failed to pin to side panel: ${error instanceof Error ? error.message : 'Unknown error'}`
+        `Anheften an Seitenbereich fehlgeschlagen: ${error instanceof Error ? error.message : 'Unbekannter Fehler'}`
       );
     }
   }
@@ -290,7 +290,7 @@ export class NavigationActions {
       {
         url: `https://make.powerapps.com/environments/${Xrm.Utility.getGlobalContext().organizationSettings.bapEnvironmentId}/solutionsHistory`,
       },
-      'Solutions history opened'
+      'Lösungsverlauf geöffnet'
     );
   }
 }

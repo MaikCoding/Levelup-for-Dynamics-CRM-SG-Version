@@ -20,7 +20,7 @@ const StatusIndicatorComponent: React.FC<StatusIndicatorProps> = ({
       <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
         <CircularProgress size={12} />
         <Typography variant='body2' sx={{ fontSize: '0.75rem' }}>
-          Checking...
+          Prüfe …
         </Typography>
       </Box>
     );
@@ -57,7 +57,7 @@ const StatusIndicatorComponent: React.FC<StatusIndicatorProps> = ({
           display: 'flex',
           alignItems: 'center',
         }}
-        title={environmentUrl ? 'Open in Power Platform Admin Center' : undefined}
+        title={environmentUrl ? 'Im Power Platform Admin Center öffnen' : undefined}
       >
         <Typography
           variant='body2'
@@ -72,7 +72,7 @@ const StatusIndicatorComponent: React.FC<StatusIndicatorProps> = ({
             flex: 1,
           }}
         >
-          {environmentUrl || (connected ? 'Connected' : 'Not Connected')}
+          {environmentUrl || (connected ? 'Verbunden' : 'Nicht verbunden')}
         </Typography>
       </Box>
     </Box>
@@ -82,4 +82,3 @@ const StatusIndicatorComponent: React.FC<StatusIndicatorProps> = ({
 const StatusIndicator = React.memo(StatusIndicatorComponent);
 
 export default StatusIndicator;
-

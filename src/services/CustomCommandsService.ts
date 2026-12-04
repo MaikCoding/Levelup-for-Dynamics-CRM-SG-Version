@@ -108,7 +108,7 @@ export class CustomCommandsService {
       }
     } catch (error) {
       console.error('[CustomCommandsService] Error saving custom commands:', error);
-      throw new Error('Failed to save custom commands');
+      throw new Error('Eigene Befehle konnten nicht gespeichert werden');
     }
   }
 
@@ -140,7 +140,7 @@ export class CustomCommandsService {
     const validation = this.validateCommand(command.code);
     console.log('[CustomCommandsService] Validation result:', validation);
     if (!validation.isValid) {
-      const error = `Command validation failed: ${validation.errors.join(', ')}`;
+      const error = `Validierung des Befehls fehlgeschlagen: ${validation.errors.join(', ')}`;
       console.error('[CustomCommandsService] Validation failed:', error);
       throw new Error(error);
     }
@@ -181,14 +181,14 @@ export class CustomCommandsService {
 
     const existingCommand = this.commands.get(id);
     if (!existingCommand) {
-      throw new Error(`Command with ID ${id} not found`);
+      throw new Error(`Befehl mit ID ${id} nicht gefunden`);
     }
 
     // Validate code if it's being updated
     if (updates.code) {
       const validation = this.validateCommand(updates.code);
       if (!validation.isValid) {
-        throw new Error(`Command validation failed: ${validation.errors.join(', ')}`);
+        throw new Error(`Validierung des Befehls fehlgeschlagen: ${validation.errors.join(', ')}`);
       }
     }
 
@@ -231,12 +231,12 @@ export class CustomCommandsService {
     const lineCount = lines.length;
 
     if (lineCount > MAX_LINES) {
-      errors.push(`Code exceeds maximum of ${MAX_LINES} lines (current: ${lineCount})`);
+      errors.push(`Code überschreitet das Maximum von ${MAX_LINES} Zeilen (aktuell: ${lineCount})`);
     }
 
     // Check for empty code
     if (!code.trim()) {
-      errors.push('Code cannot be empty');
+      errors.push('Code darf nicht leer sein');
     }
 
     // Basic syntax validation without using eval/Function constructor
@@ -251,17 +251,17 @@ export class CustomCommandsService {
 
     if (braceCount !== 0) {
       errors.push(
-        `Mismatched braces: ${braceCount > 0 ? 'missing closing brace(s)' : 'extra closing brace(s)'}`
+        `Unausgeglichene geschweifte Klammern: ${braceCount > 0 ? 'fehlende schließende Klammer(n)' : 'überzählige schließende Klammer(n)'}`
       );
     }
     if (parenCount !== 0) {
       errors.push(
-        `Mismatched parentheses: ${parenCount > 0 ? 'missing closing parenthesis' : 'extra closing parenthesis'}`
+        `Unausgeglichene runde Klammern: ${parenCount > 0 ? 'fehlende schließende Klammer' : 'überzählige schließende Klammer'}`
       );
     }
     if (bracketCount !== 0) {
       errors.push(
-        `Mismatched brackets: ${bracketCount > 0 ? 'missing closing bracket(s)' : 'extra closing bracket(s)'}`
+        `Unausgeglichene eckige Klammern: ${bracketCount > 0 ? 'fehlende schließende Klammer(n)' : 'überzählige schließende Klammer(n)'}`
       );
     }
 
@@ -296,13 +296,17 @@ export class CustomCommandsService {
     }
 
     if (singleQuoteCount % 2 !== 0) {
-      errors.push('Unterminated string: missing closing single quote');
+      errors.push(
+        'Nicht abgeschlossener String: fehlendes schließendes einfaches Anführungszeichen'
+      );
     }
     if (doubleQuoteCount % 2 !== 0) {
-      errors.push('Unterminated string: missing closing double quote');
+      errors.push(
+        'Nicht abgeschlossener String: fehlendes schließendes doppeltes Anführungszeichen'
+      );
     }
     if (backtickCount % 2 !== 0) {
-      errors.push('Unterminated template literal: missing closing backtick');
+      errors.push('Nicht abgeschlossenes Template-Literal: fehlender schließender Backtick');
     }
 
     // Check for potentially dangerous patterns (warnings only for simple execution)
@@ -316,13 +320,13 @@ export class CustomCommandsService {
 
     dangerousPatterns.forEach(pattern => {
       if (pattern.test(code)) {
-        warnings.push(`Potentially unsafe pattern detected: ${pattern.source}`);
+        warnings.push(`Potenziell unsicheres Muster erkannt: ${pattern.source}`);
       }
     });
 
     // Check for async patterns without proper handling
     if (code.includes('await') && !code.includes('async')) {
-      warnings.push('Using await without async function declaration');
+      warnings.push('await wird ohne async-Funktionsdeklaration verwendet');
     }
 
     return {
@@ -365,14 +369,14 @@ export class CustomCommandsService {
       const importData = JSON.parse(jsonData) as CustomCommandImportExport;
 
       if (!importData.commands || !Array.isArray(importData.commands)) {
-        throw new Error('Invalid import format: missing commands array');
+        throw new Error('Ungültiges Importformat: commands-Array fehlt');
       }
 
       for (const command of importData.commands) {
         try {
           // Validate command structure
           if (!command.name || !command.code) {
-            errors.push(`Skipping command: missing name or code`);
+            errors.push(`Befehl übersprungen: Name oder Code fehlt`);
             skipped++;
             continue;
           }
@@ -380,7 +384,7 @@ export class CustomCommandsService {
           // Validate code
           const validation = this.validateCommand(command.code);
           if (!validation.isValid) {
-            errors.push(`Skipping command "${command.name}": ${validation.errors.join(', ')}`);
+            errors.push(`Befehl „${command.name}“ übersprungen: ${validation.errors.join(', ')}`);
             skipped++;
             continue;
           }
@@ -390,7 +394,7 @@ export class CustomCommandsService {
             cmd => cmd.name === command.name
           );
           if (existingCommand && !overwrite) {
-            errors.push(`Skipping command "${command.name}": already exists`);
+            errors.push(`Befehl „${command.name}“ übersprungen: existiert bereits`);
             skipped++;
             continue;
           }
@@ -407,7 +411,7 @@ export class CustomCommandsService {
           this.commands.set(importedCommand.id, importedCommand);
           imported++;
         } catch (error) {
-          errors.push(`Error importing command: ${(error as Error).message}`);
+          errors.push(`Fehler beim Importieren des Befehls: ${(error as Error).message}`);
           skipped++;
         }
       }
@@ -416,7 +420,7 @@ export class CustomCommandsService {
         await this.saveCommands();
       }
     } catch (error) {
-      errors.push(`Failed to parse import data: ${(error as Error).message}`);
+      errors.push(`Importdaten konnten nicht gelesen werden: ${(error as Error).message}`);
     }
 
     return { imported, skipped, errors };

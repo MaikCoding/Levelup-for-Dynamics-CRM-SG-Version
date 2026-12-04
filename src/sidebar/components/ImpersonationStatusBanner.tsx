@@ -41,21 +41,21 @@ const ImpersonationStatusBanner: React.FC<ImpersonationStatusBannerProps> = ({
             textTransform: 'none',
           }}
         >
-          Stop
+          Beenden
         </Button>
       }
     >
       <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
         <Box>
           <Typography component='span' sx={{ fontWeight: 600, display: 'block' }}>
-            🎭 Impersonating {impersonatedUser.fullname}
+            🎭 Impersonation als {impersonatedUser.fullname}
           </Typography>
           <Typography
             component='div'
             variant='caption'
             sx={{ opacity: 0.85, color: 'text.secondary' }}
           >
-            Switching, suspending or refreshing tabs might stop impersonation.
+            Wechseln, Pausieren oder Neuladen von Tabs kann die Impersonation beenden.
           </Typography>
           <Typography
             component='div'
@@ -67,7 +67,7 @@ const ImpersonationStatusBanner: React.FC<ImpersonationStatusBannerProps> = ({
               mt: 0.5,
             }}
           >
-            Impersonation is NOT a native Dynamics 365/Power Apps feature.
+            Impersonation ist KEINE native Funktion von Dynamics 365/Power Apps.
           </Typography>
         </Box>
       </Box>

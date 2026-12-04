@@ -115,11 +115,11 @@ const ActionSectionComponent: React.FC<ActionSectionProps> = ({
           <Box sx={{ textAlign: 'center', color: 'text.secondary' }}>
             <SearchIcon sx={{ fontSize: '2rem', mb: 1, opacity: 0.5 }} />
             <Typography variant='body2' sx={{ mb: 2 }}>
-              No actions found for "{searchTerm}"
+              Keine Aktionen für „{searchTerm}“ gefunden
             </Typography>
             <Box sx={{ display: 'flex', justifyContent: 'center', gap: 1 }}>
               <Chip
-                label={`Clear "${searchTerm}"`}
+                label={`„${searchTerm}“ entfernen`}
                 onDelete={clearSearch}
                 color='primary'
                 variant='outlined'
@@ -230,7 +230,7 @@ const ActionSectionComponent: React.FC<ActionSectionProps> = ({
             <Box sx={{ mb: 2, display: 'flex', gap: 1, alignItems: 'center', flexWrap: 'wrap' }}>
               <TextField
                 size='small'
-                placeholder={`Search ${title.toLowerCase()}...`}
+                placeholder={`${title} durchsuchen …`}
                 value={searchTerm}
                 onChange={e => setSearchTerm(e.target.value)}
                 InputProps={{
@@ -300,10 +300,10 @@ const ActionSectionComponent: React.FC<ActionSectionProps> = ({
                   },
                 }}
               >
-                <ToggleButton value='grid' aria-label='grid view'>
+                <ToggleButton value='grid' aria-label='Rasteransicht'>
                   <GridViewIcon fontSize='small' />
                 </ToggleButton>
-                <ToggleButton value='list' aria-label='list view'>
+                <ToggleButton value='list' aria-label='Listenansicht'>
                   <ListViewIcon fontSize='small' />
                 </ToggleButton>
               </ToggleButtonGroup>
@@ -429,7 +429,7 @@ const ActionButtonGrid: React.FC<{
           </IconButton>
         </Tooltip>
         <Tooltip
-          title={isFavorite ? 'Remove from favorites' : 'Add to favorites'}
+          title={isFavorite ? 'Aus Favoriten entfernen' : 'Zu Favoriten hinzufügen'}
           arrow
           placement='top'
         >
@@ -549,7 +549,7 @@ const ActionButtonList: React.FC<{
       </Box>
 
       <Tooltip
-        title={isFavorite ? 'Remove from favorites' : 'Add to favorites'}
+        title={isFavorite ? 'Aus Favoriten entfernen' : 'Zu Favoriten hinzufügen'}
         arrow
         placement='top'
       >
@@ -580,4 +580,3 @@ const ActionButtonList: React.FC<{
 const ActionSection = React.memo(ActionSectionComponent);
 
 export default ActionSection;
-

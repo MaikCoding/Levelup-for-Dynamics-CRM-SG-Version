@@ -127,7 +127,7 @@ const StandardActionButton: React.FC<StandardActionButtonProps> = ({
 
         {/* Favorite toggle button */}
         {showFavorite && onFavoriteToggle && (
-          <Tooltip title={isFavorite ? 'Remove from favorites' : 'Add to favorites'}>
+          <Tooltip title={isFavorite ? 'Aus Favoriten entfernen' : 'Zu Favoriten hinzufügen'}>
             <IconButton
               size='small'
               onClick={e => {
