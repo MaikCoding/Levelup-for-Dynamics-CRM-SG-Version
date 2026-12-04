@@ -740,7 +740,7 @@ export class FormActions {
             makerUrl = `${orgUrl}/sfa/workflow/edit.aspx?appSolutionId=%7b${solutionInfo.solutionId}%7d&id=%7b${process.workflowid}%7d`;
           }
 
-          const nameWithLink = `<a href="${makerUrl}" target="_blank" style="color: #2563eb; text-decoration: none; font-weight: 500;">${name}</a>`;
+          const nameWithLink = `<a href="${makerUrl}" target="_blank" style="color: #E10023; text-decoration: none; font-weight: 500;">${name}</a>`;
 
           // Format status based on process type
           let status = '';
@@ -780,7 +780,7 @@ export class FormActions {
           const orgUrl = DynamicsUtils.getOrganizationUrl();
           const appProperties = await Xrm.Utility.getGlobalContext().getCurrentAppProperties();
           const makerUrl = `${orgUrl}/main.aspx?appid=${appProperties.appId}&forceUCI=1&newWindow=true&pagetype=entityrecord&etn=customapi&id=${api.customapiid}`;
-          const nameWithLink = `<a href="${makerUrl}" target="_blank" style="color: #2563eb; text-decoration: none; font-weight: 500;">${name}</a>`;
+          const nameWithLink = `<a href="${makerUrl}" target="_blank" style="color: #E10023; text-decoration: none; font-weight: 500;">${name}</a>`;
 
           const status = `Aktiv (${api.bindingtype === 1 ? 'Tabelle' : 'Global'})`;
           const owner = api._ownerid_value_Formatted || 'N/A';

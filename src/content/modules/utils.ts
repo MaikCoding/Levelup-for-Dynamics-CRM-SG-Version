@@ -155,15 +155,15 @@ export class DynamicsUtils {
       ">
         <div class="levelup-text-dialog" style="
           background: white;
-          border-radius: 8px;
+          border-radius: 0;
           box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
           max-width: 600px;
           width: 90vw;
-          font-family: 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+          font-family: 'Oracle ABC', 'Helvetica Neue', Helvetica, Arial, sans-serif;
           animation: slideIn 0.3s ease-out;
         ">
           <div class="levelup-dialog-header" style="
-            background: linear-gradient(135deg, #2563eb, #1d4ed8);
+            background: #E10023;
             color: white;
             padding: 10px;
             font-size: 18px;
@@ -181,7 +181,7 @@ export class DynamicsUtils {
               font-size: 24px;
               cursor: pointer;
               padding: 4px 8px;
-              border-radius: 4px;
+              border-radius: 0;
               transition: all 0.2s ease;
               line-height: 1;
             " aria-label="Dialog schließen">×</button>
@@ -197,21 +197,21 @@ export class DynamicsUtils {
               <input type="text" readonly value="${this.htmlEscape(content)}" class="levelup-text-input" style="
                 flex: 1;
                 padding: 12px 16px;
-                border: 1px solid #d1d5db;
-                border-radius: 6px;
+                border: 1px solid #D0D0D0;
+                border-radius: 0;
                 font-family: 'Consolas', 'Monaco', 'Courier New', monospace;
                 font-size: 13px;
-                color: #374151;
-                background: #f9fafb;
+                color: #1A1A1A;
+                background: #F5F5F5;
                 cursor: pointer;
                 transition: all 0.2s ease;
               " />
               <button class="levelup-copy-btn" style="
                 padding: 12px 16px;
-                background: #2563eb;
+                background: #E10023;
                 color: white;
                 border: none;
-                border-radius: 6px;
+                border-radius: 0;
                 font-weight: 500;
                 cursor: pointer;
                 transition: all 0.2s ease;
@@ -251,7 +251,7 @@ export class DynamicsUtils {
         copyButton.style.background = '#10b981';
         setTimeout(() => {
           copyButton.textContent = 'Kopieren';
-          copyButton.style.background = '#2563eb';
+          copyButton.style.background = '#E10023';
         }, 2000);
       } catch (error) {
         // Fallback for older browsers
@@ -261,7 +261,7 @@ export class DynamicsUtils {
         copyButton.style.background = '#10b981';
         setTimeout(() => {
           copyButton.textContent = 'Kopieren';
-          copyButton.style.background = '#2563eb';
+          copyButton.style.background = '#E10023';
         }, 2000);
       }
     });
@@ -507,18 +507,18 @@ export class DynamicsUtils {
         clickableSpan.className = 'levelup-logical-name';
         clickableSpan.style.cssText = `
           cursor: pointer;
-          border: 1px solid #7b277a;
-          border-radius: 4px;
+          border: 1px solid #E10023;
+          border-radius: 0;
           padding: 2px 8px;
           margin-top: 2px;
           font-size: 14px;
-          font-family: 'SegoeUI', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+          font-family: 'Oracle ABC', 'Helvetica Neue', Helvetica, Arial, sans-serif;
           font-weight: 600;
           text-decoration: none;
           display: block;
           width: fit-content;
           transition: all 0.2s ease;
-          box-shadow: 0 1px 2px rgba(99, 14, 96, 0.2);
+          box-shadow: 0 1px 2px rgba(225, 0, 35, 0.2);
           line-height: 1.2;
           text-align: left;
         `
@@ -529,21 +529,21 @@ export class DynamicsUtils {
 
         // Add hover and active states
         clickableSpan.addEventListener('mouseenter', () => {
-          clickableSpan.style.borderColor = '#8e3d8b';
+          clickableSpan.style.borderColor = '#B4001C';
           clickableSpan.style.transform = 'translateY(-1px)';
-          clickableSpan.style.boxShadow = '0 2px 6px rgba(99, 14, 96, 0.3)';
+          clickableSpan.style.boxShadow = '0 2px 6px rgba(225, 0, 35, 0.3)';
         });
 
         clickableSpan.addEventListener('mouseleave', () => {
-          clickableSpan.style.borderColor = '#7b277a';
+          clickableSpan.style.borderColor = '#E10023';
           clickableSpan.style.transform = 'translateY(0)';
-          clickableSpan.style.boxShadow = '0 1px 2px rgba(99, 14, 96, 0.2)';
+          clickableSpan.style.boxShadow = '0 1px 2px rgba(225, 0, 35, 0.2)';
         });
 
         clickableSpan.addEventListener('mousedown', () => {
           clickableSpan.style.transform = 'translateY(0px)';
           clickableSpan.style.color = '#ffffff';
-          clickableSpan.style.backgroundColor = '#4e0b4c';
+          clickableSpan.style.backgroundColor = '#E10023';
         });
 
         // If a custom handler was provided, call it on click. Otherwise default to copying the logical name.
@@ -583,7 +583,7 @@ export class DynamicsUtils {
               background: #107c10;
               color: white;
               padding: 8px 16px;
-              border-radius: 4px;
+              border-radius: 0;
               font-weight: bold;
               z-index: 10000;
               font-size: 14px;
@@ -622,7 +622,7 @@ export class DynamicsUtils {
               background: #d83b01;
               color: white;
               padding: 8px 16px;
-              border-radius: 4px;
+              border-radius: 0;
               font-weight: bold;
               z-index: 10000;
               font-size: 14px;

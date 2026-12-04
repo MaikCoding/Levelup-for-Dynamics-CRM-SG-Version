@@ -44,13 +44,13 @@ export class TableDialog {
 
     .levelup-dialog {
       background: white;
-      border-radius: 8px;
+      border-radius: 0;
       box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
       max-width: min(1200px, 90vw);
       max-height: min(85vh, 80vh);
       width: min(95vw, 90vw);
       overflow: hidden;
-      font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      font-family: "Oracle ABC", "Helvetica Neue", Helvetica, Arial, sans-serif;
       display: flex;
       flex-direction: column;
       margin: 20px;
@@ -70,7 +70,7 @@ export class TableDialog {
     }
 
     .levelup-dialog-header {
-      background: linear-gradient(135deg, #2563eb, #1d4ed8);
+      background: #E10023;
       color: white;
       padding: 20px 24px;
       font-size: 18px;
@@ -92,7 +92,7 @@ export class TableDialog {
       border: 1px solid rgba(255, 255, 255, 0.2);
       color: rgba(255, 255, 255, 0.9);
       padding: 6px 12px;
-      border-radius: 4px;
+      border-radius: 0;
       cursor: pointer;
       font-size: 12px;
       font-weight: 500;
@@ -116,7 +116,7 @@ export class TableDialog {
       font-size: 24px;
       cursor: pointer;
       padding: 4px 8px;
-      border-radius: 4px;
+      border-radius: 0;
       transition: all 0.2s ease;
       line-height: 1;
     }
@@ -129,7 +129,7 @@ export class TableDialog {
     .levelup-dialog-content {
       flex: 1;
       overflow: hidden;
-      background: #f8fafc;
+      background: #F5F5F5;
       display: flex;
       flex-direction: column;
       min-height: 0;
@@ -145,7 +145,7 @@ export class TableDialog {
 
     .levelup-table-nav {
       background: white;
-      border-bottom: 1px solid #e2e8f0;
+      border-bottom: 1px solid #E0E0E0;
       padding: 16px 20px;
       margin: 0;
       flex-shrink: 0;
@@ -160,7 +160,7 @@ export class TableDialog {
 
     .levelup-table-nav.dual-pane-nav {
       border-bottom: none;
-      border-right: 1px solid #e2e8f0;
+      border-right: 1px solid #E0E0E0;
       width: 25%;
       min-width: 280px;
       max-width: 30%;
@@ -176,12 +176,12 @@ export class TableDialog {
       margin: 0 0 12px 0;
       font-size: 14px;
       font-weight: 600;
-      color: #374151;
+      color: #1A1A1A;
       position: sticky;
       top: 0;
       background: white;
       padding: 8px 0;
-      border-bottom: 1px solid #e2e8f0;
+      border-bottom: 1px solid #E0E0E0;
     }
 
     .levelup-table-nav-links {
@@ -203,31 +203,31 @@ export class TableDialog {
       display: inline-flex;
       align-items: center;
       padding: 6px 12px;
-      background: #f1f5f9;
-      color: #475569;
+      background: #EEEEEE;
+      color: #404040;
       text-decoration: none;
-      border-radius: 6px;
+      border-radius: 0;
       font-size: 13px;
       font-weight: 500;
       transition: all 0.2s ease;
       cursor: pointer;
-      border: 1px solid #e2e8f0;
+      border: 1px solid #E0E0E0;
       word-break: break-word;
       text-align: left;
       justify-content: flex-start;
     }
 
     .levelup-table-nav-link:hover {
-      background: #e2e8f0;
-      color: #334155;
+      background: #E0E0E0;
+      color: #000000;
       transform: translateY(-1px);
       box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
     }
 
     .levelup-table-nav-link.active {
-      background: #2563eb;
+      background: #E10023;
       color: white;
-      border-color: #1d4ed8;
+      border-color: #B4001C;
     }
 
     .levelup-table-nav-link:active {
@@ -246,14 +246,14 @@ export class TableDialog {
       width: 75%;
       overflow-y: auto;
       min-height: 0;
-      background: #f8fafc;
+      background: #F5F5F5;
     }
 
     .levelup-table-section {
       margin: 20px;
       background: white;
-      border-radius: 6px;
-      border: 1px solid #e2e8f0;
+      border-radius: 0;
+      border: 1px solid #E0E0E0;
       overflow: visible;
       scroll-margin-top: 100px;
       flex-shrink: 0;
@@ -273,9 +273,9 @@ export class TableDialog {
     }
 
     .levelup-table-header {
-      background: linear-gradient(180deg, #f8fafc, #f1f5f9);
+      background: linear-gradient(180deg, #F5F5F5, #EEEEEE);
       padding: 16px 20px;
-      border-bottom: 1px solid #e2e8f0;
+      border-bottom: 1px solid #E0E0E0;
       position: sticky;
       top: 0;
       z-index: 10;
@@ -283,8 +283,8 @@ export class TableDialog {
 
     .levelup-table-search {
       background: white;
-      border: 1px solid #e2e8f0;
-      border-radius: 6px;
+      border: 1px solid #E0E0E0;
+      border-radius: 0;
       padding: 12px 16px;
       margin: 20px 20px 16px 20px;
       display: flex;
@@ -296,7 +296,7 @@ export class TableDialog {
     }
 
     .levelup-table-search-icon {
-      color: #6b7280;
+      color: #555555;
       font-size: 14px;
       opacity: 0.7;
     }
@@ -306,22 +306,22 @@ export class TableDialog {
       border: none;
       outline: none;
       font-size: 14px;
-      color: #374151;
+      color: #1A1A1A;
       background: transparent;
       min-width: 0;
     }
 
     .levelup-table-search-input::placeholder {
-      color: #9ca3af;
+      color: #9E9E9E;
     }
 
     .levelup-table-search-clear {
       background: none;
       border: none;
-      color: #6b7280;
+      color: #555555;
       cursor: pointer;
       padding: 2px 4px;
-      border-radius: 3px;
+      border-radius: 0;
       font-size: 16px;
       line-height: 1;
       opacity: 0.7;
@@ -330,7 +330,7 @@ export class TableDialog {
 
     .levelup-table-search-clear:hover {
       opacity: 1;
-      background: #f3f4f6;
+      background: #EEEEEE;
     }
 
     .levelup-table-search-clear.hidden {
@@ -340,9 +340,9 @@ export class TableDialog {
     .levelup-table-search-results {
       padding: 8px 20px;
       font-size: 12px;
-      color: #6b7280;
-      background: #f8fafc;
-      border-bottom: 1px solid #e2e8f0;
+      color: #555555;
+      background: #F5F5F5;
+      border-bottom: 1px solid #E0E0E0;
       text-align: center;
     }
 
@@ -350,13 +350,13 @@ export class TableDialog {
       margin: 0 0 4px 0;
       font-size: 16px;
       font-weight: 600;
-      color: #1e293b;
+      color: #000000;
     }
 
     .levelup-table-description {
       margin: 0;
       font-size: 14px;
-      color: #64748b;
+      color: #555555;
       line-height: 1.4;
     }
 
@@ -372,9 +372,9 @@ export class TableDialog {
       padding: 12px 16px;
       text-align: left;
       font-weight: 600;
-      color: #374151;
-      background: #f9fafb;
-      border-bottom: 1px solid #e5e7eb;
+      color: #1A1A1A;
+      background: #F5F5F5;
+      border-bottom: 1px solid #E0E0E0;
       font-size: 13px;
       box-sizing: border-box;
       white-space: nowrap;
@@ -404,8 +404,8 @@ export class TableDialog {
 
     .levelup-table td {
       padding: 8px 16px;
-      color: #374151;
-      border-bottom: 1px solid #f3f4f6;
+      color: #1A1A1A;
+      border-bottom: 1px solid #EEEEEE;
       vertical-align: top;
       box-sizing: border-box;
       word-wrap: break-word;
@@ -415,19 +415,19 @@ export class TableDialog {
     }
 
     .levelup-table td a {
-      color: #2563eb;
+      color: #E10023;
       text-decoration: none;
       font-weight: 500;
       transition: color 0.2s ease;
     }
 
     .levelup-table td a:hover {
-      color: #1d4ed8;
+      color: #B4001C;
       text-decoration: underline;
     }
 
     .levelup-table tbody tr:hover {
-      background: #f8fafc;
+      background: #F5F5F5;
     }
 
     .levelup-table tbody tr:last-child td {
@@ -437,8 +437,8 @@ export class TableDialog {
     .levelup-table .value-cell {
       font-family: "Consolas", "Monaco", "Courier New", monospace;
       font-size: 12px;
-      color: #2563eb;
-      background: rgba(37, 99, 235, 0.03);
+      color: #E10023;
+      background: rgba(225, 0, 35, 0.03);
       word-wrap: break-word;
       overflow-wrap: break-word;
       white-space: pre-wrap;
@@ -448,7 +448,7 @@ export class TableDialog {
     .levelup-table .empty-row td {
       padding: 32px 16px;
       text-align: center;
-      color: #9ca3af;
+      color: #9E9E9E;
       font-style: italic;
     }
 
@@ -469,7 +469,7 @@ export class TableDialog {
     .levelup-pagination {
       padding: 16px 20px;
       background: white;
-      border-top: 1px solid #e2e8f0;
+      border-top: 1px solid #E0E0E0;
       display: flex;
       justify-content: between;
       align-items: center;
@@ -479,7 +479,7 @@ export class TableDialog {
 
     .levelup-pagination-info {
       font-size: 13px;
-      color: #64748b;
+      color: #555555;
       flex: 1;
     }
 
@@ -490,11 +490,11 @@ export class TableDialog {
     }
 
     .levelup-pagination-btn {
-      background: #f1f5f9;
-      border: 1px solid #e2e8f0;
-      color: #475569;
+      background: #EEEEEE;
+      border: 1px solid #E0E0E0;
+      color: #404040;
       padding: 6px 12px;
-      border-radius: 4px;
+      border-radius: 0;
       cursor: pointer;
       font-size: 12px;
       font-weight: 500;
@@ -502,8 +502,8 @@ export class TableDialog {
     }
 
     .levelup-pagination-btn:hover {
-      background: #e2e8f0;
-      color: #334155;
+      background: #E0E0E0;
+      color: #000000;
     }
 
     .levelup-pagination-btn:disabled {
@@ -512,9 +512,9 @@ export class TableDialog {
     }
 
     .levelup-pagination-btn.active {
-      background: #2563eb;
+      background: #E10023;
       color: white;
-      border-color: #1d4ed8;
+      border-color: #B4001C;
     }
 
     .levelup-dialog-content::-webkit-scrollbar,
@@ -530,7 +530,7 @@ export class TableDialog {
     .levelup-table-content-area::-webkit-scrollbar-track,
     .levelup-virtual-container::-webkit-scrollbar-track,
     .levelup-table-nav-links::-webkit-scrollbar-track {
-      background: #f1f5f9;
+      background: #EEEEEE;
     }
 
     .levelup-dialog-content::-webkit-scrollbar-thumb,
@@ -538,8 +538,8 @@ export class TableDialog {
     .levelup-table-content-area::-webkit-scrollbar-thumb,
     .levelup-virtual-container::-webkit-scrollbar-thumb,
     .levelup-table-nav-links::-webkit-scrollbar-thumb {
-      background: #cbd5e1;
-      border-radius: 3px;
+      background: #BDBDBD;
+      border-radius: 0;
     }
 
     .levelup-dialog-content::-webkit-scrollbar-thumb:hover,
@@ -547,7 +547,7 @@ export class TableDialog {
     .levelup-table-content-area::-webkit-scrollbar-thumb:hover,
     .levelup-virtual-container::-webkit-scrollbar-thumb:hover,
     .levelup-table-nav-links::-webkit-scrollbar-thumb:hover {
-      background: #94a3b8;
+      background: #9E9E9E;
     }
 
     @keyframes fadeIn {
@@ -585,7 +585,7 @@ export class TableDialog {
         min-width: auto;
         max-width: none;
         border-right: none;
-        border-bottom: 1px solid #e2e8f0;
+        border-bottom: 1px solid #E0E0E0;
         max-height: 150px;
         flex-shrink: 0;
       }
@@ -869,8 +869,8 @@ export class TableDialog {
         body {
             margin: 0;
             padding: 0;
-            background: #f8fafc;
-            font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background: #F5F5F5;
+            font-family: "Oracle ABC", "Helvetica Neue", Helvetica, Arial, sans-serif;
         }
 
         .levelup-content {
