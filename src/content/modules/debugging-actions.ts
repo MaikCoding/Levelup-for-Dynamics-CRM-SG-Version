@@ -68,6 +68,23 @@ export class DebuggingActions {
   }
 
   /**
+   * Disable Dark Mode by removing only the themeoption=darkmode URL flag
+   */
+  disableDarkMode() {
+    const url = new URL(window.location.href);
+    const flags = url.searchParams.getAll('flags');
+    const remainingFlags = flags.filter(flag => flag !== 'themeoption=darkmode');
+
+    if (remainingFlags.length === flags.length) {
+      return;
+    }
+
+    url.searchParams.delete('flags');
+    remainingFlags.forEach(flag => url.searchParams.append('flags', flag));
+    window.location.href = url.toString();
+  }
+
+  /**
    * Enable Performance Center by adding &perf=true to the URL
    */
   enablePerfCenter() {

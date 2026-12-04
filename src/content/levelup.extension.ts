@@ -124,6 +124,7 @@ export class LevelUpExtension {
       { actionName: 'disable-business-rules', method: 'disableBusinessRules' },
       { actionName: 'disable-form-libraries', method: 'disableFormLibraries' },
       { actionName: 'enable-dark-mode', method: 'enableDarkMode' },
+      { actionName: 'disable-dark-mode', method: 'disableDarkMode' },
       { actionName: 'clear-flags', method: 'clearFlags' },
     ];
   }

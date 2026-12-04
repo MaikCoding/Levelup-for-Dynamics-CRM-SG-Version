@@ -93,7 +93,8 @@ The extension organizes actions into different categories accessible through the
 | 5   | **Disable Business Rules** | Temporarily disable all business rules on the current form |
 | 6   | **Disable Form Libraries** | Temporarily disable all form JavaScript libraries          |
 | 7   | **Enable Dark Mode**       | Enable dark mode theme for Dynamics 365 interface          |
-| 8   | **Clear Flags**            | Clear all debugging flags and restore normal behavior      |
+| 8   | **Disable Dark Mode**      | Disable dark mode without clearing other debugging flags   |
+| 9   | **Clear Flags**            | Clear all debugging flags and restore normal behavior      |
 
 ## Additional Features
 

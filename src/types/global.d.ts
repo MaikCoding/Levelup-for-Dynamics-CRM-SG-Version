@@ -71,6 +71,7 @@ export type DebuggingActionName =
     | 'disable-business-rules'
     | 'disable-form-libraries'
     | 'enable-dark-mode'
+    | 'disable-dark-mode'
     | 'clear-flags';
 
 // Grouped action types

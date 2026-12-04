@@ -158,6 +158,7 @@ export class ActionHandlerRegistry {
       { action: 'debugging:disable-business-rules', contentScriptMethod: 'disableBusinessRules' },
       { action: 'debugging:disable-form-libraries', contentScriptMethod: 'disableFormLibraries' },
       { action: 'debugging:enable-dark-mode', contentScriptMethod: 'enableDarkMode' },
+      { action: 'debugging:disable-dark-mode', contentScriptMethod: 'disableDarkMode' },
       { action: 'debugging:clear-flags', contentScriptMethod: 'clearFlags' },
     ];
 

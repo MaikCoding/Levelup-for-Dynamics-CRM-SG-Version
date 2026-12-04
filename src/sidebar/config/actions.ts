@@ -21,6 +21,7 @@ import {
   Block as BanIcon,
   Rule as RuleIcon,
   DarkMode as DarkModeIcon,
+  LightMode as LightModeIcon,
   PushPin as PinIcon,
   TableChart as TableChartIcon,
   AutoFixHigh as WizardIcon,
@@ -243,6 +244,15 @@ export const debuggingActions: ActionConfig[] = [
     category: 'common',
     shortLabel: 'Dark',
     shortIcon: '🌙',
+  },
+  {
+    id: 'debugging:disable-dark-mode',
+    label: 'Dark Mode deaktivieren',
+    icon: LightModeIcon,
+    tooltip: 'Dark Mode für die Dynamics 365-Oberfläche deaktivieren',
+    category: 'common',
+    shortLabel: 'Hell',
+    shortIcon: '☀️',
   },
   {
     id: 'debugging:clear-flags',
