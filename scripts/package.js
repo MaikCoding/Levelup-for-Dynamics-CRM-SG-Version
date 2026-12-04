@@ -10,15 +10,15 @@ const __dirname = path.dirname(__filename);
 async function packageExtension(browserName = 'chromium') {
   const buildDir = path.join(__dirname, '..', 'build');
 
-  // Read package.json
-  const packageJsonPath = path.join(__dirname, '..', 'package.json');
-  const packageJson = JSON.parse(fs.readFileSync(packageJsonPath, 'utf8'));
-  const version = packageJson.version;
+  // Use the extension manifest version (package.json must stay valid semver for npm)
+  const manifestPath = path.join(__dirname, '..', 'src', 'manifest.json');
+  const manifest = JSON.parse(fs.readFileSync(manifestPath, 'utf8'));
+  const version = manifest.version;
 
   // Create release directory structure
   const releaseDir = path.join(__dirname, '..', 'release');
   const versionDir = path.join(releaseDir, browserName, version);
-  const packagePath = path.join(versionDir, `level-up-vnext-${browserName}-v${version}.zip`);
+  const packagePath = path.join(versionDir, `level-up-${browserName}-sievers-v${version}.zip`);
 
   // Modify manifest for Firefox if needed
   if (browserName === 'firefox') {
