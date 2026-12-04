@@ -72,7 +72,7 @@ const App: React.FC = () => {
   useEffect(() => {
     // Use shared helpers for detection and environment URL extraction
 
-    const updateConnectionState = async (tab: chrome.tabs.Tab) => {
+    const updateConnectionState = async () => {
       const connected = await checkDynamicsViaXrm();
       setIsConnected(connected);
 
@@ -88,7 +88,7 @@ const App: React.FC = () => {
       try {
         const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
         if (tab) {
-          await updateConnectionState(tab);
+          await updateConnectionState();
         } else {
           setIsConnected(false);
           setEnvironmentUrl('');
@@ -110,7 +110,7 @@ const App: React.FC = () => {
       tab: chrome.tabs.Tab
     ) => {
       if (tab.active && (changeInfo.url || changeInfo.status === 'complete')) {
-        await updateConnectionState(tab);
+        await updateConnectionState();
       }
     };
 
@@ -118,7 +118,7 @@ const App: React.FC = () => {
       try {
         const tab = await chrome.tabs.get(activeInfo.tabId);
         if (tab) {
-          await updateConnectionState(tab);
+          await updateConnectionState();
         }
       } catch (error) {
         console.error('Error handling tab activation:', error);
@@ -142,7 +142,9 @@ const App: React.FC = () => {
     if (saved) {
       try {
         setFavoriteIds(JSON.parse(saved));
-      } catch {}
+      } catch (error) {
+        console.warn('Failed to parse saved favorites:', error);
+      }
     }
   }, []);
 
