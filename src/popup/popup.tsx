@@ -153,7 +153,7 @@ const PopupApp: React.FC = () => {
         maxWidth: '320px',
         background: theme =>
           `linear-gradient(135deg, ${theme.palette.background.default} 0%, ${theme.palette.background.paper} 100%)`,
-        borderRadius: '8px',
+        borderRadius: 0,
         overflow: 'hidden',
         boxShadow: theme =>
           theme.palette.mode === 'dark'
@@ -170,7 +170,7 @@ const PopupApp: React.FC = () => {
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center',
-          background: 'linear-gradient(135deg, #1976d2, #42a5f5)',
+          bgcolor: '#E10023',
           position: 'relative',
           overflow: 'hidden',
         }}
@@ -242,7 +242,7 @@ const PopupApp: React.FC = () => {
                   theme.palette.mode === 'dark'
                     ? theme.palette.background.paper
                     : 'rgba(255,255,255,0.85)',
-                borderRadius: '6px',
+                borderRadius: 0,
                 border: theme => `1px solid ${theme.palette.divider}`,
                 alignItems: 'stretch',
               }}
@@ -292,7 +292,7 @@ const PopupApp: React.FC = () => {
                       border: 'none',
                       cursor: 'pointer',
                       padding: '6px 4px',
-                      borderRadius: '6px',
+                      borderRadius: 0,
                       fontWeight: 600,
                       display: 'flex',
                       flexDirection: 'column',
@@ -350,7 +350,7 @@ const PopupApp: React.FC = () => {
                   theme.palette.mode === 'dark'
                     ? theme.palette.background.paper
                     : 'rgba(255,255,255,0.85)',
-                borderRadius: '6px',
+                borderRadius: 0,
                 border: theme => `1px solid ${theme.palette.divider}`,
                 alignItems: 'stretch',
               }}
@@ -391,7 +391,7 @@ const PopupApp: React.FC = () => {
                       border: 'none',
                       cursor: 'pointer',
                       padding: '6px 4px',
-                      borderRadius: '6px',
+                      borderRadius: 0,
                       fontWeight: 600,
                       display: 'flex',
                       flexDirection: 'column',

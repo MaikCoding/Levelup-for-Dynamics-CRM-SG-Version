@@ -21,6 +21,7 @@ import InlineAlert from '#components/InlineAlert';
 import MyCommands from '#components/MyCommands';
 import RecentlyUsed from '#components/RecentlyUsed';
 import InformationButton from '#components/InformationButton';
+import SieversLogo from '#components/SieversLogo';
 
 const App: React.FC = () => {
   const [loadingOpen, setLoadingOpen] = useState(false);
@@ -387,20 +388,40 @@ const App: React.FC = () => {
           bgcolor: 'background.default',
           zIndex: 1000,
           padding: '6px 6px 6px 6px',
+          borderTop: '4px solid',
+          borderTopColor: 'primary.main',
           borderBottom: 1,
-          borderColor: 'divider',
+          borderBottomColor: 'divider',
         }}
       >
         <Box
           sx={{
             display: 'flex',
             alignItems: 'center',
-            justifyContent: 'space-between',
             gap: 1,
             minWidth: 0,
           }}
         >
-          {/* header left / actions could go here */}
+          <SieversLogo size={28} />
+          <Box sx={{ minWidth: 0, lineHeight: 1.1 }}>
+            <Box
+              component='span'
+              sx={{ display: 'block', fontWeight: 700, fontSize: '0.95rem', color: 'text.primary' }}
+            >
+              SIEVERS UP
+            </Box>
+            <Box
+              component='span'
+              sx={{
+                display: 'block',
+                fontSize: '0.7rem',
+                color: 'text.secondary',
+                letterSpacing: '0.02em',
+              }}
+            >
+              for Dynamics 365
+            </Box>
+          </Box>
         </Box>
         {isConnected && extensionConfig.showImpersonation && <Impersonation />}
       </Box>
@@ -480,7 +501,7 @@ const App: React.FC = () => {
             }}
           >
             <Box component='p' sx={{ margin: 0, fontWeight: 500 }}>
-              Level Up is available only on Microsoft Dynamics 365/Power Apps pages.
+              SIEVERS UP is available only on Microsoft Dynamics 365/Power Apps pages.
             </Box>
             <Box component='p' sx={{ fontSize: '0.875rem', margin: 0 }}>
               Open or switch to a Dynamics 365/Power Apps tab to access actions, tools, and
@@ -595,4 +616,3 @@ if (container) {
 }
 
 export default App;
-

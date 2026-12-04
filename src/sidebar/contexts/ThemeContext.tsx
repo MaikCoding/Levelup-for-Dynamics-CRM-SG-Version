@@ -14,57 +14,76 @@ const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
 
 const STORAGE_KEY = 'levelup-theme-mode';
 
-// Light theme configuration - Power Platform inspired
+// SIEVERS-GROUP corporate design (https://www.sievers-group.com):
+// signal red, black and white, square corners, bold grotesque typography.
+const SIEVERS_RED = '#E10023';
+const SIEVERS_RED_DARK = '#B4001C';
+const SIEVERS_RED_BRIGHT = '#FF2D4B';
+const SIEVERS_BLACK = '#000000';
+const FONT_FAMILY =
+  '"Oracle ABC", "Helvetica Neue", Helvetica, Arial, -apple-system, BlinkMacSystemFont, sans-serif';
+
 const lightTheme = createTheme({
+  shape: {
+    borderRadius: 0,
+  },
   typography: {
-    fontFamily:
-      '"Segoe UI", -apple-system, BlinkMacSystemFont, "Roboto", "Helvetica Neue", Arial, sans-serif',
+    fontFamily: FONT_FAMILY,
     h6: {
-      fontWeight: 600,
+      fontWeight: 700,
       fontSize: '1rem',
+    },
+    button: {
+      fontWeight: 700,
     },
   },
   palette: {
     mode: 'light',
     primary: {
-      main: '#742774', // Power Platform purple
-      light: '#8e4a8e',
-      dark: '#5a1d5a',
+      main: SIEVERS_RED,
+      light: '#FF3355',
+      dark: SIEVERS_RED_DARK,
       contrastText: '#ffffff',
     },
     secondary: {
-      main: '#0078d4', // Microsoft blue
-      light: '#40a0e6',
-      dark: '#005a9e',
+      main: SIEVERS_BLACK,
+      light: '#404040',
+      dark: SIEVERS_BLACK,
+      contrastText: '#ffffff',
+    },
+    info: {
+      main: '#404040',
+      light: '#757575',
+      dark: SIEVERS_BLACK,
       contrastText: '#ffffff',
     },
     success: {
-      main: '#107c10', // Microsoft green
+      main: '#107c10',
       light: '#9ad29a',
       dark: '#0c5e0c',
     },
     warning: {
-      main: '#ffaa44', // Microsoft orange
-      light: '#ffcc99',
-      dark: '#cc7a00',
+      main: '#F08C23',
+      light: '#FAAF64',
+      dark: '#C06A0A',
     },
     error: {
-      main: '#d13438', // Microsoft red
-      light: '#f7d4d6',
-      dark: '#a4262c',
+      main: '#C02B0A',
+      light: '#F7D4CC',
+      dark: '#8F1F06',
     },
     background: {
-      default: '#faf9f8', // Warm white background
+      default: '#F5F5F5',
       paper: '#ffffff',
     },
     text: {
-      primary: '#323130', // Microsoft neutral grey
-      secondary: '#605e5c',
+      primary: SIEVERS_BLACK,
+      secondary: '#555555',
     },
-    divider: '#edebe9', // Light neutral
+    divider: '#E0E0E0',
     action: {
-      hover: 'rgba(116, 39, 116, 0.04)',
-      selected: 'rgba(116, 39, 116, 0.08)',
+      hover: 'rgba(225, 0, 35, 0.04)',
+      selected: 'rgba(225, 0, 35, 0.08)',
     },
   },
   components: {
@@ -72,12 +91,13 @@ const lightTheme = createTheme({
       styleOverrides: {
         root: {
           backgroundColor: '#ffffff',
-          border: '1px solid #edebe9',
-          borderRadius: '8px',
-          boxShadow: '0 1px 2px rgba(0, 0, 0, 0.08)',
-          transition: 'box-shadow 0.2s ease-in-out',
+          border: '1px solid #E0E0E0',
+          borderRadius: 0,
+          boxShadow: 'none',
+          transition: 'border-color 0.2s ease-in-out, box-shadow 0.2s ease-in-out',
           '&:hover': {
-            boxShadow: '0 2px 8px rgba(0, 0, 0, 0.12)',
+            borderColor: '#BDBDBD',
+            boxShadow: '0 2px 8px rgba(0, 0, 0, 0.08)',
           },
         },
       },
@@ -85,16 +105,15 @@ const lightTheme = createTheme({
     MuiIconButton: {
       styleOverrides: {
         root: {
-          color: '#605e5c',
-          borderRadius: '6px',
+          color: '#555555',
+          borderRadius: 0,
           transition: 'all 0.2s ease-in-out',
           '&:hover': {
-            backgroundColor: 'rgba(116, 39, 116, 0.06)',
-            color: '#742774',
-            transform: 'translateY(-1px)',
+            backgroundColor: 'rgba(225, 0, 35, 0.06)',
+            color: SIEVERS_RED,
           },
           '&.Mui-disabled': {
-            color: '#a19f9d',
+            color: '#BDBDBD',
           },
         },
       },
@@ -102,19 +121,19 @@ const lightTheme = createTheme({
     MuiButton: {
       styleOverrides: {
         root: {
-          borderRadius: '6px',
+          borderRadius: 0,
           textTransform: 'none',
-          fontWeight: 600,
+          fontWeight: 700,
           boxShadow: 'none',
           '&:hover': {
-            boxShadow: '0 2px 4px rgba(0, 0, 0, 0.1)',
+            boxShadow: 'none',
           },
         },
         contained: {
-          backgroundColor: '#742774',
+          backgroundColor: SIEVERS_RED,
           color: '#ffffff',
           '&:hover': {
-            backgroundColor: '#8e4a8e',
+            backgroundColor: SIEVERS_BLACK,
           },
         },
       },
@@ -122,14 +141,14 @@ const lightTheme = createTheme({
     MuiChip: {
       styleOverrides: {
         root: {
-          borderRadius: '16px',
+          borderRadius: 0,
           fontWeight: 500,
         },
         filled: {
-          backgroundColor: '#f3f2f1',
-          color: '#323130',
+          backgroundColor: '#F5F5F5',
+          color: SIEVERS_BLACK,
           '&:hover': {
-            backgroundColor: '#edebe9',
+            backgroundColor: '#E0E0E0',
           },
         },
       },
@@ -137,57 +156,68 @@ const lightTheme = createTheme({
   },
 });
 
-// Dark theme configuration - Power Platform inspired
 const darkTheme = createTheme({
+  shape: {
+    borderRadius: 0,
+  },
   typography: {
-    fontFamily:
-      '"Segoe UI", -apple-system, BlinkMacSystemFont, "Roboto", "Helvetica Neue", Arial, sans-serif',
+    fontFamily: FONT_FAMILY,
     h6: {
-      fontWeight: 600,
+      fontWeight: 700,
       fontSize: '1rem',
+    },
+    button: {
+      fontWeight: 700,
     },
   },
   palette: {
     mode: 'dark',
     primary: {
-      main: '#b794f6', // Lighter purple for dark mode
-      light: '#dbb2ff',
-      dark: '#8a4fbc',
-      contrastText: '#000000',
+      // Slightly brighter red keeps text/icons readable on dark backgrounds
+      main: SIEVERS_RED_BRIGHT,
+      light: '#FF6680',
+      dark: SIEVERS_RED,
+      contrastText: '#ffffff',
     },
     secondary: {
-      main: '#4fc3f7', // Lighter Microsoft blue
-      light: '#8bf6ff',
-      dark: '#0288d1',
-      contrastText: '#000000',
+      main: '#ffffff',
+      light: '#ffffff',
+      dark: '#BDBDBD',
+      contrastText: SIEVERS_BLACK,
+    },
+    info: {
+      main: '#BDBDBD',
+      light: '#E0E0E0',
+      dark: '#9E9E9E',
+      contrastText: SIEVERS_BLACK,
     },
     success: {
-      main: '#81c784', // Lighter green
+      main: '#81c784',
       light: '#a5d6a7',
       dark: '#388e3c',
     },
     warning: {
-      main: '#ffb74d', // Lighter orange
-      light: '#ffcc80',
-      dark: '#ff8f00',
+      main: '#FAAF64',
+      light: '#FFCC99',
+      dark: '#F08C23',
     },
     error: {
-      main: '#e57373', // Lighter red
-      light: '#ffcdd2',
-      dark: '#d32f2f',
+      main: '#FF6E4A',
+      light: '#FFB4A1',
+      dark: '#C02B0A',
     },
     background: {
-      default: '#1a1a1a', // Rich dark background
-      paper: '#252423', // Warm dark paper
+      default: '#0D0D0D',
+      paper: '#1A1A1A',
     },
     text: {
       primary: '#ffffff',
-      secondary: '#f3f2f1',
+      secondary: '#BDBDBD',
     },
-    divider: '#3c3b39', // Dark neutral
+    divider: '#333333',
     action: {
-      hover: 'rgba(183, 148, 246, 0.08)',
-      selected: 'rgba(183, 148, 246, 0.16)',
+      hover: 'rgba(255, 45, 75, 0.08)',
+      selected: 'rgba(255, 45, 75, 0.16)',
       disabled: 'rgba(255, 255, 255, 0.3)',
     },
   },
@@ -195,12 +225,13 @@ const darkTheme = createTheme({
     MuiCard: {
       styleOverrides: {
         root: {
-          backgroundColor: '#252423',
-          border: '1px solid #3c3b39',
-          borderRadius: '8px',
-          boxShadow: '0 2px 8px rgba(0, 0, 0, 0.3)',
-          transition: 'box-shadow 0.2s ease-in-out',
+          backgroundColor: '#1A1A1A',
+          border: '1px solid #333333',
+          borderRadius: 0,
+          boxShadow: 'none',
+          transition: 'border-color 0.2s ease-in-out, box-shadow 0.2s ease-in-out',
           '&:hover': {
+            borderColor: '#555555',
             boxShadow: '0 4px 16px rgba(0, 0, 0, 0.4)',
           },
           '& .MuiCardContent-root': {
@@ -212,20 +243,18 @@ const darkTheme = createTheme({
     MuiIconButton: {
       styleOverrides: {
         root: {
-          color: '#f3f2f1',
-          backgroundColor: 'rgba(183, 148, 246, 0.05)',
-          border: '1px solid #3c3b39',
-          borderRadius: '6px',
+          color: '#E0E0E0',
+          backgroundColor: 'rgba(255, 255, 255, 0.03)',
+          border: '1px solid #333333',
+          borderRadius: 0,
           transition: 'all 0.2s ease-in-out',
           '&:hover': {
-            backgroundColor: 'rgba(183, 148, 246, 0.12)',
-            borderColor: '#b794f6',
-            color: '#b794f6',
-            transform: 'translateY(-1px)',
-            boxShadow: '0 2px 8px rgba(183, 148, 246, 0.3)',
+            backgroundColor: 'rgba(255, 45, 75, 0.12)',
+            borderColor: SIEVERS_RED_BRIGHT,
+            color: SIEVERS_RED_BRIGHT,
           },
           '&.Mui-disabled': {
-            color: '#605e5c',
+            color: '#555555',
             backgroundColor: 'rgba(255, 255, 255, 0.02)',
           },
           '& .MuiSvgIcon-root': {
@@ -237,19 +266,20 @@ const darkTheme = createTheme({
     MuiButton: {
       styleOverrides: {
         root: {
-          borderRadius: '6px',
+          borderRadius: 0,
           textTransform: 'none',
-          fontWeight: 600,
+          fontWeight: 700,
           boxShadow: 'none',
           '&:hover': {
-            boxShadow: '0 2px 8px rgba(0, 0, 0, 0.3)',
+            boxShadow: 'none',
           },
         },
         contained: {
-          backgroundColor: '#b794f6',
-          color: '#000000',
+          // Original brand red keeps white button text at AA contrast
+          backgroundColor: SIEVERS_RED,
+          color: '#ffffff',
           '&:hover': {
-            backgroundColor: '#dbb2ff',
+            backgroundColor: SIEVERS_RED_DARK,
           },
         },
       },
@@ -260,21 +290,21 @@ const darkTheme = createTheme({
           color: '#ffffff',
         },
         caption: {
-          color: '#f3f2f1',
+          color: '#BDBDBD',
         },
         h6: {
           color: '#ffffff',
-          fontWeight: 600,
+          fontWeight: 700,
         },
       },
     },
     MuiAlert: {
       styleOverrides: {
         root: {
-          backgroundColor: '#252423',
-          border: '1px solid #3c3b39',
+          backgroundColor: '#1A1A1A',
+          border: '1px solid #333333',
           color: '#ffffff',
-          borderRadius: '8px',
+          borderRadius: 0,
         },
       },
     },
@@ -282,20 +312,20 @@ const darkTheme = createTheme({
       styleOverrides: {
         root: {
           '& .MuiInputLabel-root': {
-            color: '#f3f2f1',
+            color: '#BDBDBD',
           },
           '& .MuiInputBase-input': {
             color: '#ffffff',
           },
           '& .MuiOutlinedInput-root': {
             '& fieldset': {
-              borderColor: '#3c3b39',
+              borderColor: '#333333',
             },
             '&:hover fieldset': {
-              borderColor: '#605e5c',
+              borderColor: '#555555',
             },
             '&.Mui-focused fieldset': {
-              borderColor: '#b794f6',
+              borderColor: SIEVERS_RED_BRIGHT,
             },
           },
         },
@@ -304,14 +334,14 @@ const darkTheme = createTheme({
     MuiChip: {
       styleOverrides: {
         root: {
-          borderRadius: '16px',
+          borderRadius: 0,
           fontWeight: 500,
-          backgroundColor: '#3c3b39',
+          backgroundColor: '#333333',
           color: '#ffffff',
-          border: '1px solid #605e5c',
+          border: '1px solid #555555',
         },
         filled: {
-          backgroundColor: '#3c3b39',
+          backgroundColor: '#333333',
           color: '#ffffff',
         },
       },
@@ -319,58 +349,58 @@ const darkTheme = createTheme({
     MuiAutocomplete: {
       styleOverrides: {
         paper: {
-          backgroundColor: '#252423',
-          border: '1px solid #3c3b39',
-          borderRadius: '8px',
+          backgroundColor: '#1A1A1A',
+          border: '1px solid #333333',
+          borderRadius: 0,
         },
         option: {
           color: '#ffffff',
           '&:hover': {
-            backgroundColor: 'rgba(183, 148, 246, 0.08)',
+            backgroundColor: 'rgba(255, 45, 75, 0.08)',
           },
           '&[aria-selected="true"]': {
-            backgroundColor: 'rgba(183, 148, 246, 0.16)',
+            backgroundColor: 'rgba(255, 45, 75, 0.16)',
           },
         },
         listbox: {
-          backgroundColor: '#252423',
+          backgroundColor: '#1A1A1A',
         },
         groupLabel: {
-          backgroundColor: '#3c3b39 !important',
+          backgroundColor: '#333333 !important',
           color: '#ffffff !important',
-          fontWeight: 600,
+          fontWeight: 700,
         },
       },
     },
     MuiPaper: {
       styleOverrides: {
         root: {
-          backgroundColor: '#252423',
+          backgroundColor: '#1A1A1A',
           color: '#ffffff',
-          borderRadius: '8px',
+          borderRadius: 0,
         },
       },
     },
     MuiListSubheader: {
       styleOverrides: {
         root: {
-          backgroundColor: '#3c3b39 !important',
+          backgroundColor: '#333333 !important',
           color: '#ffffff !important',
-          fontWeight: 600,
+          fontWeight: 700,
         },
       },
     },
     MuiMenu: {
       styleOverrides: {
         paper: {
-          backgroundColor: '#252423 !important',
-          border: '1px solid #3c3b39',
-          borderRadius: '8px',
+          backgroundColor: '#1A1A1A !important',
+          border: '1px solid #333333',
+          borderRadius: 0,
           boxShadow: '0 4px 16px rgba(0, 0, 0, 0.4)',
           '& .MuiMenuItem-root': {
             color: '#ffffff',
             '&:hover': {
-              backgroundColor: 'rgba(183, 148, 246, 0.08)',
+              backgroundColor: 'rgba(255, 45, 75, 0.08)',
             },
           },
         },
@@ -383,7 +413,7 @@ const darkTheme = createTheme({
             color: '#ffffff !important',
           },
           '& .MuiSelect-icon': {
-            color: '#f3f2f1 !important',
+            color: '#BDBDBD !important',
           },
         },
       },

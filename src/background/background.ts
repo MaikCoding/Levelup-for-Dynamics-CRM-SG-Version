@@ -229,7 +229,7 @@ try {
   chrome.contextMenus.removeAll(() => {
     chrome.contextMenus.create({
       id: 'levelup-open',
-      title: 'Open Level Up Sidebar',
+      title: 'Open SIEVERS UP Sidebar',
       contexts: ['page'],
     });
   });

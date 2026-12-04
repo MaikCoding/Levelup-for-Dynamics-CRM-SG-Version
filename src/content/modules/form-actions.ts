@@ -282,16 +282,16 @@ export class FormActions {
           return `
                 #${field}_c, [data-id="${field}"] {
                     position: relative !important;
-                    border-left: 4px solid #742774 !important;
-                    background: linear-gradient(90deg, rgba(116, 39, 116, 0.05) 0%, transparent 100%) !important;
-                    box-shadow: 0 0 0 1px rgba(116, 39, 116, 0.2) !important;
-                    border-radius: 4px !important;
+                    border-left: 4px solid #E10023 !important;
+                    background: linear-gradient(90deg, rgba(225, 0, 35, 0.05) 0%, transparent 100%) !important;
+                    box-shadow: 0 0 0 1px rgba(225, 0, 35, 0.2) !important;
+                    border-radius: 0 !important;
                     transition: all 0.2s ease !important;
                 }
 
                 #${field}_c:hover, [data-id="${field}"]:hover {
-                    box-shadow: 0 0 0 1px rgba(116, 39, 116, 0.4) !important;
-                    background: linear-gradient(90deg, rgba(116, 39, 116, 0.08) 0%, transparent 100%) !important;
+                    box-shadow: 0 0 0 1px rgba(225, 0, 35, 0.4) !important;
+                    background: linear-gradient(90deg, rgba(225, 0, 35, 0.08) 0%, transparent 100%) !important;
                 }
 
                 #${field}_c::before, [data-id="${field}"]::before {
@@ -299,7 +299,7 @@ export class FormActions {
                     position: absolute !important;
                     top: 8px !important;
                     right: 8px !important;
-                    color: #742774 !important;
+                    color: #E10023 !important;
                     font-size: 8px !important;
                     opacity: 0.7 !important;
                     pointer-events: none !important;

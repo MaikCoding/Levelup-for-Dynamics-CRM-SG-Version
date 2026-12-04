@@ -36,7 +36,7 @@
   border: 1px solid var(--border-color);
   cursor: pointer;
   padding: 6px 12px;
-  border-radius: 12px;
+  border-radius: 0;
   transition:
     background 0.15s,
     border-color 0.15s;
@@ -51,7 +51,7 @@
 .sidebar-status-bar .MuiButton-root {
   min-width: 36px;
   padding: 6px;
-  border-radius: 14px;
+  border-radius: 0;
 }
 .sidebar-status-bar .MuiButton-contained {
   background: rgba(0, 0, 0, 0.08);
@@ -62,10 +62,10 @@
   border-color: rgba(0, 0, 0, 0.12);
   color: var(--text-primary);
 }
-/* Level Up Extension - Modern Fluent UI Design with Theme Support */
+/* Level Up Extension - SIEVERS-GROUP corporate design with theme support */
 :root {
   /* Typography */
-  --font-family-base: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-family-base: "Oracle ABC", "Helvetica Neue", Helvetica, Arial, sans-serif;
 
   /* Font Weights */
   --font-weight-regular: 400;
@@ -92,30 +92,33 @@
   --spacing-xxl: 3rem; /* 48px */
 
   /* Border Radius Scale */
-  --border-radius-small: 0.25rem; /* 4px */
-  --border-radius-medium: 0.5rem; /* 8px */
-  --border-radius-large: 0.75rem; /* 12px */
-  --border-radius-xlarge: 1rem; /* 16px */
+  /* SIEVERS-GROUP design uses square corners throughout */
+  --border-radius-small: 0;
+  --border-radius-medium: 0;
+  --border-radius-large: 0;
+  --border-radius-xlarge: 0;
 
-  /* Fluent UI Color Palette - Light Theme Default */
-  --brand-primary: #0078d4;
-  --brand-primary-hover: #106ebe;
-  --brand-primary-pressed: #005a9e;
-  --brand-secondary: #6264a7;
-  --brand-accent: #8764b8;
+  /* SIEVERS-GROUP Color Palette - Light Theme Default */
+  --brand-primary: #e10023;
+  --brand-primary-hover: #000000;
+  --brand-primary-pressed: #b4001c;
+  --brand-secondary: #000000;
+  --brand-accent: #b4001c;
+  --accent-fill-rest: #e10023;
+  --accent-fill-hover: #000000;
 
   /* Neutral Colors - Light Theme */
-  --neutral-foreground-1: #201f1e;
-  --neutral-foreground-2: #323130;
-  --neutral-foreground-3: #605e5c;
-  --neutral-foreground-disabled: #a19f9d;
+  --neutral-foreground-1: #000000;
+  --neutral-foreground-2: #404040;
+  --neutral-foreground-3: #555555;
+  --neutral-foreground-disabled: #a0a0a0;
 
   --neutral-background-1: #ffffff;
-  --neutral-background-2: #faf9f8;
-  --neutral-background-3: #f3f2f1;
-  --neutral-background-4: #edebe9;
-  --neutral-background-5: #e1dfdd;
-  --neutral-background-6: #d2d0ce;
+  --neutral-background-2: #f5f5f5;
+  --neutral-background-3: #eeeeee;
+  --neutral-background-4: #e0e0e0;
+  --neutral-background-5: #d0d0d0;
+  --neutral-background-6: #bdbdbd;
 
   /* Theme-specific colors */
   --surface-color: var(--neutral-background-1);
@@ -126,9 +129,9 @@
 
   /* Semantic Colors */
   --color-success: #107c10;
-  --color-warning: #f7630c;
-  --color-danger: #d13438;
-  --color-info: #0078d4;
+  --color-warning: #f08c23;
+  --color-danger: #c02b0a;
+  --color-info: #e10023;
   --success-color: var(--color-success);
   --error-color: var(--color-danger);
 }
@@ -165,7 +168,7 @@ body {
 
 /* Header */
 .sidebar-header {
-  background: linear-gradient(135deg, var(--brand-primary) 0%, var(--brand-secondary) 100%);
+  background: var(--brand-primary);
   color: white;
   padding: var(--spacing-l);
   border-bottom: 1px solid rgba(255, 255, 255, 0.1);
@@ -260,7 +263,7 @@ body {
 
 .status-dot.disconnected {
   background: var(--color-danger);
-  box-shadow: 0 0 0 2px rgba(209, 52, 56, 0.2);
+  box-shadow: 0 0 0 2px rgba(192, 43, 10, 0.2);
 }
 
 .status-dot.loading {
@@ -410,7 +413,7 @@ body {
   font-size: var(--font-size-100);
   font-weight: var(--font-weight-medium);
   padding: 2px 6px;
-  border-radius: 10px;
+  border-radius: 0;
   min-width: 20px;
   text-align: center;
 }
@@ -471,14 +474,14 @@ body {
 }
 
 .fluent-btn.featured {
-  background: linear-gradient(135deg, var(--brand-primary) 0%, var(--brand-secondary) 100%);
+  background: var(--brand-primary);
   border-color: var(--brand-primary);
   color: white;
   box-shadow: var(--shadow-4);
 }
 
 .fluent-btn.featured:hover {
-  background: linear-gradient(135deg, var(--brand-primary-hover) 0%, var(--brand-accent) 100%);
+  background: var(--brand-primary-hover);
   box-shadow: var(--shadow-8);
 }
 
@@ -1018,7 +1021,7 @@ body {
 .fluent-input:focus {
   outline: none;
   border-color: var(--brand-primary);
-  box-shadow: 0 0 0 2px rgba(0, 120, 212, 0.2);
+  box-shadow: 0 0 0 2px rgba(225, 0, 35, 0.2);
 }
 
 .fluent-label {
@@ -1050,7 +1053,7 @@ body {
     --neutral-background-1: #ffffff;
     --neutral-background-2: #f0f0f0;
     --neutral-foreground-1: #000000;
-    --brand-primary: #0066cc;
+    --brand-primary: #b4001c;
   }
 }
 
@@ -1090,14 +1093,16 @@ body {
 @media (prefers-color-scheme: dark) {
   :root {
     --neutral-foreground-1: #ffffff;
-    --neutral-foreground-2: #e1dfdd;
-    --neutral-foreground-3: #c8c6c4;
-    --neutral-background-1: #1e1e1e;
-    --neutral-background-2: #2d2d2d;
-    --neutral-background-3: #3c3c3c;
-    --neutral-background-4: #4a4a4a;
-    --neutral-background-5: #585858;
-    --neutral-background-6: #666666;
+    --neutral-foreground-2: #e0e0e0;
+    --neutral-foreground-3: #bdbdbd;
+    --neutral-background-1: #0d0d0d;
+    --neutral-background-2: #1a1a1a;
+    --neutral-background-3: #262626;
+    --neutral-background-4: #333333;
+    --neutral-background-5: #444444;
+    --neutral-background-6: #555555;
+    --brand-primary-hover: #b4001c;
+    --accent-fill-hover: #b4001c;
   }
 
   .sidebar-container {
@@ -1303,7 +1308,7 @@ body {
 
 .status-indicator {
   padding: 2px 8px;
-  border-radius: 12px;
+  border-radius: 0;
   font-size: var(--font-size-100);
   font-weight: 600;
   text-transform: uppercase;
@@ -1364,7 +1369,7 @@ body {
 .user-search-input:focus {
   outline: none;
   border-color: var(--brand-primary);
-  box-shadow: 0 0 0 2px rgba(0, 120, 212, 0.1);
+  box-shadow: 0 0 0 2px rgba(225, 0, 35, 0.1);
 }
 
 .search-btn {
@@ -1455,7 +1460,7 @@ body {
 
 .search-result-summary {
   padding: 8px 12px;
-  background: rgba(0, 120, 212, 0.1);
+  background: rgba(225, 0, 35, 0.1);
   border-left: 3px solid var(--accent-fill-rest);
   font-size: var(--font-size-100);
   color: var(--neutral-foreground-2);
@@ -1467,7 +1472,7 @@ body {
   border: 1px solid var(--color-warning);
   border-radius: var(--border-radius-medium);
   padding: 12px;
-  background: rgba(247, 99, 12, 0.05);
+  background: rgba(240, 140, 35, 0.05);
   margin-bottom: 12px;
 }
 
@@ -1475,7 +1480,7 @@ body {
   border: 1px solid var(--accent-fill-rest);
   border-radius: var(--border-radius-medium);
   padding: 12px;
-  background: rgba(0, 120, 212, 0.05);
+  background: rgba(225, 0, 35, 0.05);
   margin-bottom: 12px;
 }
 

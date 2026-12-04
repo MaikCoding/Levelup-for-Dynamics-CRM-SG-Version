@@ -10,7 +10,7 @@ const ThemeSwitchButtons: React.FC = () => {
       variant='outlined'
       size='small'
       sx={{
-        borderRadius: 20,
+        borderRadius: 0,
         bgcolor: 'transparent',
         '& .MuiButton-root': {
           minWidth: 40,
@@ -39,7 +39,6 @@ const ThemeSwitchButtons: React.FC = () => {
         <Button
           onClick={() => mode !== 'light' && toggleTheme()}
           variant={mode === 'light' ? 'contained' : 'outlined'}
-          sx={{ borderRadius: '20px 0 0 20px' }}
           aria-label='Switch to light mode'
         >
           <LightMode fontSize='small' />
@@ -49,7 +48,6 @@ const ThemeSwitchButtons: React.FC = () => {
         <Button
           onClick={() => mode !== 'dark' && toggleTheme()}
           variant={mode === 'dark' ? 'contained' : 'outlined'}
-          sx={{ borderRadius: '0 20px 20px 0' }}
           aria-label='Switch to dark mode'
         >
           <DarkMode fontSize='small' />
