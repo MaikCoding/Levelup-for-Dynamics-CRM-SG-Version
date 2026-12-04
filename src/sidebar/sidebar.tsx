@@ -1,7 +1,6 @@
 import React, { useState, useEffect, useMemo } from 'react';
 import { createRoot } from 'react-dom/client';
-import { Box, IconButton, Tooltip } from '@mui/material';
-import { GitHub, Forum } from '@mui/icons-material';
+import { Box } from '@mui/material';
 import { DynamicsAction, ExtensionDisplayMode } from '#types/global';
 import { messageService } from '#services/MessageService';
 import { ExtensionConfigService, ExtensionConfig } from '#services/ExtensionConfigService';
@@ -20,7 +19,6 @@ import Toast from '#components/Toast';
 import InlineAlert from '#components/InlineAlert';
 import MyCommands from '#components/MyCommands';
 import RecentlyUsed from '#components/RecentlyUsed';
-import InformationButton from '#components/InformationButton';
 import SieversLogo from '#components/SieversLogo';
 
 const App: React.FC = () => {
@@ -366,14 +364,6 @@ const App: React.FC = () => {
     await handleActionClick('navigation:open-power-platform-admin');
   };
 
-  const openGitHubIssues = () => {
-    chrome.tabs.create({ url: 'https://github.com/rajyraman/Levelup-for-Dynamics-CRM/' });
-  };
-
-  const openDiscord = () => {
-    chrome.tabs.create({ url: 'https://discord.com/invite/MwdEqfeZXD' });
-  };
-
   return (
     <Box
       sx={{
@@ -559,37 +549,6 @@ const App: React.FC = () => {
           />
         </Box>
         <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
-          <Tooltip title='Der Power Platform Discord-Community beitreten' placement='top'>
-            <IconButton
-              size='small'
-              onClick={openDiscord}
-              sx={{
-                color: 'text.secondary',
-                '&:hover': {
-                  color: 'primary.main',
-                  bgcolor: 'action.hover',
-                },
-              }}
-            >
-              <Forum fontSize='small' />
-            </IconButton>
-          </Tooltip>
-          <Tooltip title='Problem auf GitHub melden' placement='top'>
-            <IconButton
-              size='small'
-              onClick={openGitHubIssues}
-              sx={{
-                color: 'text.secondary',
-                '&:hover': {
-                  color: 'primary.main',
-                  bgcolor: 'action.hover',
-                },
-              }}
-            >
-              <GitHub fontSize='small' />
-            </IconButton>
-          </Tooltip>
-          <InformationButton />
           <ExtendedDisplayModeSelector
             currentMode={extensionConfig.displayMode}
             onModeChange={handleDisplayModeChange}
